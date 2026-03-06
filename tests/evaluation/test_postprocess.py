@@ -38,12 +38,23 @@ def test_align_acc_truncates_extra_preds():
 def test_align_acc_pads_short_preds():
     grounds = ["M", "C", "P"]
     preds = ["M"]  # too short
+    original_preds = list(preds)
     aligned = align_acc(list(preds), grounds)
     assert len(aligned) == 3
     assert aligned[0] == "M"
     # padded elements must be wrong (not equal to ground)
     assert aligned[1] != "C"
     assert aligned[2] != "P"
+    # original must not be mutated
+    assert preds == original_preds
+
+
+def test_align_acc_raises_on_unknown_label():
+    import pytest
+    grounds = ["M", "UNKNOWN"]
+    preds = ["M"]
+    with pytest.raises(ValueError, match="UNKNOWN"):
+        align_acc(preds, grounds)
 
 
 # --- build_ari_labels ---

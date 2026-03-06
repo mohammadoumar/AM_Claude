@@ -52,14 +52,19 @@ def parse_model_output(
 def align_acc(preds: list[str], grounds: list[str]) -> list[str]:
     """
     Align predicted type list to ground truth length.
-    Truncate if longer; pad with wrong labels if shorter.
+    Returns a new list — does not mutate inputs.
+    Truncates if longer; pads with wrong labels if shorter.
     """
-    if len(preds) > len(grounds):
-        return preds[: len(grounds)]
-    while len(preds) < len(grounds):
-        correct = grounds[len(preds)]
-        preds.append(ACC_WRONG.get(correct, "P"))
-    return preds
+    result = list(preds)  # work on a copy
+    if len(result) > len(grounds):
+        return result[: len(grounds)]
+    while len(result) < len(grounds):
+        correct = grounds[len(result)]
+        wrong = ACC_WRONG.get(correct)
+        if wrong is None:
+            raise ValueError(f"Unknown ground truth label '{correct}' — expected one of {list(ACC_WRONG)}")
+        result.append(wrong)
+    return result
 
 
 def _enumerate_pairs(n_args: int) -> list[tuple[int, int]]:
