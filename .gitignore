@@ -8,3 +8,21 @@ data/processed/
 outputs/
 *.egg-info/
 .pytest_cache/
+
+# ML / HuggingFace
+*.safetensors
+*.bin
+*.ckpt
+checkpoint-*/
+adapter_model/
+adapter_config.json
+.cache/
+
+# Logs
+*.log
+runs/
+wandb/
+
+# SLURM
+slurm/*.out
+slurm/*.err
