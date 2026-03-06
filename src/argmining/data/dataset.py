@@ -24,14 +24,25 @@ TASK 1: Argument Classification
 TASK 2: Argument Relations Identification and Classification
 - Identify relationships between arguments (Support or Attack).
 - IMPORTANT: Only arguments in the same paragraph can be related (intra-paragraph).
-- Return a JSON: {"argument_relations": [(target_index, source_index, relation_type), ...]}
+- Return a JSON: {"argument_relations": [[target_index, source_index, relation_type], ...]}
 - Indices are 1-based, referring to the provided arguments list.
 
 Example:
 
+### Essay title: Should students be taught to compete or to cooperate?
+
+### Essay text:
+It is always said that competition can effectively promote the development of economy. In order to survive in the competition, companies continue to improve their products and service, and as a result, the whole society prospers. However, when we discuss the issue of competition or cooperation, what we are concerned about is not the whole society, but the development of an individual's whole life. From this point of view, I firmly believe that we should attach more importance to cooperation during primary education.
+First of all, through cooperation, children can learn about interpersonal skills which are significant in the future life of all students.
+
+### List of arguments in the essay:
+1. we should attach more importance to cooperation during primary education
+2. through cooperation, children can learn about interpersonal skills which are significant in the future life of all students
+3. What we acquired from team work is not only how to achieve the same goal with others but more importantly, how to get along with others
+
 ### Output:
-{"argument_types": ["M", "M", "C", "P", "P", "P", "C", "P", "P", "P", "C"]}
-{"argument_relations": [[4, 3, "S"], [5, 3, "A"], [6, 3, "S"], [10, 11, "S"], [9, 11, "A"], [8, 7, "S"]]}
+{"argument_types": ["M", "C", "P"]}
+{"argument_relations": [[2, 3, "S"], [1, 2, "S"]]}
 """
 
 

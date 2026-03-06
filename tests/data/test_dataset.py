@@ -60,3 +60,18 @@ def test_build_training_example_has_text_field():
     assert "text" in example
     assert "argument_types" in example["text"]
     assert "argument_relations" in example["text"]
+
+
+def test_build_hf_dataset_basic():
+    from argmining.data.dataset import build_hf_dataset
+    essays = [ESSAY, ESSAY]  # two identical essays
+    ds = build_hf_dataset(essays)
+    assert len(ds) == 2
+    assert "text" in ds.column_names
+
+
+def test_build_hf_dataset_debug_n():
+    from argmining.data.dataset import build_hf_dataset
+    essays = [ESSAY] * 5
+    ds = build_hf_dataset(essays, debug_n=2)
+    assert len(ds) == 2
