@@ -28,3 +28,15 @@ def test_load_config_requires_model_key(tmp_path):
     cfg_file.write_text("dataset: aaec\n")
     with pytest.raises(KeyError, match="model"):
         load_config(cfg_file)
+
+def test_load_config_requires_dataset_key(tmp_path):
+    cfg_file = tmp_path / "bad.yaml"
+    cfg_file.write_text("model: x\nlevel: essay\n")
+    with pytest.raises(KeyError, match="dataset"):
+        load_config(cfg_file)
+
+def test_load_config_requires_level_key(tmp_path):
+    cfg_file = tmp_path / "bad.yaml"
+    cfg_file.write_text("model: x\ndataset: aaec\n")
+    with pytest.raises(KeyError, match="level"):
+        load_config(cfg_file)
