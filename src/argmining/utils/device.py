@@ -1,0 +1,15 @@
+import torch
+
+
+def get_device() -> str:
+    """Returns the best available device: cuda > mps > cpu."""
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
+def use_quantization() -> bool:
+    """4-bit quantization is only supported on CUDA."""
+    return get_device() == "cuda"
