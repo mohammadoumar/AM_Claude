@@ -1,5 +1,10 @@
+import json
 from pathlib import Path
 from typing import Any
+
+from argmining.utils.logging import get_logger
+
+logger = get_logger(__name__)
 
 RELATION_TYPE_MAP = {
     "supports": "Support",
@@ -80,20 +85,26 @@ def parse_essay_pair(
 
 
 def load_split(data_dir: Path, split_file: Path) -> list[dict]:
-    """Load essays listed in a split file (one essay_id per line)."""
+    """Load essays listed in a split file (one essay_id per line).
+
+    Looks for pre-processed JSON files first (essay_id.json),
+    then falls back to raw .txt/.ann pairs.
+    """
     data_dir = Path(data_dir)
     essay_ids = [l.strip() for l in split_file.read_text().splitlines() if l.strip()]
     essays = []
     for essay_id in essay_ids:
-        txt = data_dir / f"{essay_id}.json"
-        ann = data_dir / f"{essay_id}.ann"
-        # If JSON (pre-processed) exists, load directly
-        if txt.exists():
-            import json
-            with open(txt) as f:
+        json_path = data_dir / f"{essay_id}.json"
+        ann_path = data_dir / f"{essay_id}.ann"
+        txt_path = data_dir / f"{essay_id}.txt"
+
+        if json_path.exists():
+            with open(json_path) as f:
                 essays.append(json.load(f))
-        elif ann.exists():
-            raw_txt = data_dir / f"{essay_id}.txt"
-            if raw_txt.exists():
-                essays.append(parse_essay_pair(raw_txt, ann, essay_id))
+        elif ann_path.exists() and txt_path.exists():
+            essays.append(parse_essay_pair(txt_path, ann_path, essay_id))
+        else:
+            logger.warning(
+                f"Skipping essay '{essay_id}': no .json or .txt/.ann pair found in {data_dir}"
+            )
     return essays

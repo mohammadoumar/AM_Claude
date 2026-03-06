@@ -48,3 +48,27 @@ def test_parse_essay_pair(tmp_path):
     # relations use integer indices
     assert essay["relations"][0]["source"] == 2  # T2 → index 2
     assert essay["relations"][0]["target"] == 1  # T1 → index 1
+
+
+def test_load_split_from_txt_ann(tmp_path):
+    # Create a split file and corresponding .txt/.ann files
+    ann_content = "T1\tMajorClaim 0 20\tcooperation is key\nR1\tsupports Arg1:T1 Arg2:T1\n"
+    txt_content = "cooperation is key in education."
+    (tmp_path / "essay001.ann").write_text(ann_content)
+    (tmp_path / "essay001.txt").write_text(txt_content)
+    split_file = tmp_path / "split.txt"
+    split_file.write_text("essay001\n")
+    essays = load_split(tmp_path, split_file)
+    assert len(essays) == 1
+    assert essays[0]["essay_id"] == "essay001"
+    assert len(essays[0]["arguments"]) == 1
+
+
+def test_load_split_warns_on_missing(tmp_path, caplog):
+    import logging
+    split_file = tmp_path / "split.txt"
+    split_file.write_text("missing_essay\n")
+    with caplog.at_level(logging.WARNING):
+        essays = load_split(tmp_path, split_file)
+    assert len(essays) == 0
+    assert "missing_essay" in caplog.text
