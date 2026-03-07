@@ -36,11 +36,20 @@ def download_file(url: str, dest: Path) -> None:
 
 
 def extract_zip(zip_path: Path, dest_dir: Path) -> None:
-    """Extract a zip archive to dest_dir."""
+    """Extract a zip archive to dest_dir while skipping macOS metadata."""
     logger.info(f"Extracting {zip_path} → {dest_dir}")
     dest_dir.mkdir(parents=True, exist_ok=True)
+
     with zipfile.ZipFile(zip_path) as zf:
-        zf.extractall(dest_dir)
+        for member in zf.infolist():
+            name = member.filename
+
+            # Skip macOS metadata
+            if name.startswith("__MACOSX/") or name.startswith("._"):
+                continue
+
+            zf.extract(member, dest_dir)
+
     logger.info("Extraction complete.")
 
 

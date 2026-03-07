@@ -16,33 +16,65 @@ def parse_ann_file(ann_path: Path) -> tuple[list[dict], list[dict]]:
     """Parse a .ann file into (components, relations)."""
     components = []
     relations = []
-    with open(ann_path) as f:
-        for line in f:
-            line = line.strip()
-            if not line:
+
+    # Try UTF-8 first, fallback to latin-1
+    try:
+        text = ann_path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        text = ann_path.read_text(encoding="latin-1")
+
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+
+        if line.startswith("T"):
+            parts = line.split("\t")
+
+            if len(parts) < 2:
+                continue  # skip malformed lines
+
+            ann_id = parts[0]
+
+            type_span = parts[1].split()
+            if len(type_span) == 0:
                 continue
-            if line.startswith("T"):
-                parts = line.split("\t")
-                ann_id = parts[0]
-                type_span = parts[1].split()
-                comp_type = type_span[0]
-                text = parts[2] if len(parts) > 2 else ""
-                components.append({
-                    "id": ann_id,
-                    "type": comp_type,
-                    "text": text,
-                })
-            elif line.startswith("R"):
-                parts = line.split("\t")
-                rel_parts = parts[1].split()
-                rel_type = RELATION_TYPE_MAP.get(rel_parts[0], rel_parts[0])
-                src = rel_parts[1].replace("Arg1:", "")
-                tgt = rel_parts[2].replace("Arg2:", "")
-                relations.append({
-                    "source": src,
-                    "target": tgt,
-                    "type": rel_type,
-                })
+
+            comp_type = type_span[0]
+            try:
+                start = int(type_span[1])
+            except (IndexError, ValueError):
+                continue
+
+            text = parts[2] if len(parts) > 2 else ""
+
+            components.append({
+                "id": ann_id,
+                "type": comp_type,
+                "text": text,
+                "start": start,
+            })
+
+        elif line.startswith("R"):
+            parts = line.split("\t")
+
+            if len(parts) < 2:
+                continue
+
+            rel_parts = parts[1].split()
+            if len(rel_parts) < 3:
+                continue
+
+            rel_type = RELATION_TYPE_MAP.get(rel_parts[0], rel_parts[0])
+            src = rel_parts[1].replace("Arg1:", "")
+            tgt = rel_parts[2].replace("Arg2:", "")
+
+            relations.append({
+                "source": src,
+                "target": tgt,
+                "type": rel_type,
+            })
+
     return components, relations
 
 
@@ -51,20 +83,34 @@ def parse_essay_pair(
 ) -> dict[str, Any]:
     """Parse a (txt, ann) pair into a structured essay dict."""
     txt_path, ann_path = Path(txt_path), Path(ann_path)
-    text = txt_path.read_text().strip()
+    # text = txt_path.read_text().strip() # encoding issues
+    try:
+        text = txt_path.read_text(encoding="utf-8").strip()
+    except UnicodeDecodeError:
+        text = txt_path.read_text(encoding="latin-1").strip()
 
     lines = text.split("\n")
     title = lines[0].strip() if lines else ""
 
     components, raw_relations = parse_ann_file(ann_path)
+    components = sorted(components, key=lambda c: c["start"]) # sort AC's by their position in the essay
 
     # Build T-id → 1-based integer index map
     id_map = {comp["id"]: i + 1 for i, comp in enumerate(components)}
 
+    # arguments = [
+    #     {"id": id_map[comp["id"]], "text": comp["text"], "type": comp["type"]}
+    #     for comp in components
+    # ]
     arguments = [
-        {"id": id_map[comp["id"]], "text": comp["text"], "type": comp["type"]}
+        {
+            "id": id_map[comp["id"]],
+            "text": comp["text"],
+            "type": comp["type"],
+        }
         for comp in components
     ]
+
     relations = [
         {
             "source": id_map[rel["source"]],
