@@ -1,0 +1,69 @@
+/superpowers:architect
+
+I am starting a research codebase to reproduce the results of a paper on Argument Mining.
+
+The paper is located at:
+@Paper/argmin_v2.tex
+
+Your task is to help design a clean and reproducible research project.
+
+IMPORTANT:
+Work step-by-step and DO NOT generate code immediately.
+
+STEP 1 — Paper understanding
+Carefully read @Paper/argmin_v2.tex and summarize:
+
+• the task definition
+• the datasets used
+• the models used
+• the experimental pipeline
+• the metrics reported
+• the exact experiment corresponding to Table 1
+
+STEP 2 — Experiment reproduction plan
+Design the minimal experiment needed to reproduce Table 1 using:
+
+Model:
+LLaMA-3-8B
+
+Dataset:
+AAEC (Argument Annotated Essay Corpus)
+
+Explain:
+
+• data preprocessing
+• prompt format
+• inference pipeline
+• evaluation metrics
+
+STEP 3 — Project architecture
+Design a clean Python research repository with:
+
+• uv package manager
+• git version control
+• reproducible experiments
+• compatibility with SLURM on the JeanZay HPC cluster
+
+Use the following stack unless there is a strong reason not to:
+
+• PyTorch
+• HuggingFace Transformers
+• HuggingFace Datasets
+
+Provide the full directory structure.
+
+STEP 4 — File generation
+Generate the minimal set of files:
+
+• pyproject.toml (uv)
+• README.md
+• dataset loader
+• inference script for LLaMA-3-8B
+• evaluation script
+• SLURM job script
+
+STEP 5 — Clarifications
+If any part of the paper is ambiguous or missing, ask me questions before implementing.
+
+Goal:
+A minimal but clean research codebase that can run locally and later be executed on the JeanZay HPC cluster via SLURM.

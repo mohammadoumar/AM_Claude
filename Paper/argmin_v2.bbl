@@ -1,0 +1,223 @@
+\begin{thebibliography}{26}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Al~Zubaer et~al.(2023)Al~Zubaer, Granitzer, and
+  Mitrovi{\'c}}]{LegalAMLLMsZubaer23}
+Abdullah Al~Zubaer, Michael Granitzer, and Jelena Mitrovi{\'c}. 2023.
+\newblock \href {https://doi.org/10.3389/frai.2023.1278796} {Performance
+  analysis of large language models in the domain of legal argument mining}.
+\newblock \emph{Frontiers in Artificial Intelligence}, 6.
+
+\bibitem[{Bao et~al.(2021)Bao, Fan, Wu, Dang, Du, and Xu}]{bao2021transition}
+Jianzhu Bao, Chuang Fan, Jipeng Wu, Yixue Dang, Jiachen Du, and Ruifeng Xu.
+  2021.
+\newblock \href {https://doi.org/10.18653/V1/2021.ACL-LONG.497} {A neural
+  transition-based model for argumentation mining}.
+\newblock In \emph{Proceedings of the 59th Annual Meeting of the Association
+  for Computational Linguistics and the 11th International Joint Conference on
+  Natural Language Processing, {ACL/IJCNLP} 2021, (Volume 1: Long Papers),
+  Virtual Event, August 1-6, 2021}, pages 6354--6364. {ACL}.
+
+\bibitem[{Bao et~al.(2022)Bao, He, Sun, Liang, Du, Qin, Yang, and
+  Xu}]{BaoEtAl22}
+Jianzhu Bao, Yuhang He, Yang Sun, Bin Liang, Jiachen Du, Bing Qin, Min Yang,
+  and Ruifeng Xu. 2022.
+\newblock \href {https://doi.org/10.18653/V1/2022.EMNLP-MAIN.713} {A generative
+  model for end-to-end argument mining with reconstructed positional encoding
+  and constrained pointer mechanism}.
+\newblock In \emph{Proceedings of the 2022 Conference on Empirical Methods in
+  Natural Language Processing, {EMNLP} 2022, Abu Dhabi, United Arab Emirates,
+  December 7-11, 2022}, pages 10437--10449. Association for Computational
+  Linguistics.
+
+\bibitem[{Cabessa et~al.(2024)Cabessa, Hernault, and
+  Mushtaq}]{cabessa-et-al-24}
+J{\'{e}}r{\'{e}}mie Cabessa, Hugo Hernault, and Umer Mushtaq. 2024.
+\newblock \href {https://doi.org/10.48550/ARXIV.2406.06699} {In-context
+  learning and fine-tuning {GPT} for argument mining}.
+\newblock \emph{CoRR}, abs/2406.06699.
+
+\bibitem[{Cabessa et~al.(2025)Cabessa, Hernault, and
+  Mushtaq}]{cabessa-etal-2025-argument}
+J{\'e}r{\'e}mie Cabessa, Hugo Hernault, and Umer Mushtaq. 2025.
+\newblock \href {https://aclanthology.org/2025.coling-main.442/} {Argument
+  mining with fine-tuned large language models}.
+\newblock In \emph{Proceedings of the 31st International Conference on
+  Computational Linguistics}, pages 6624--6635, Abu Dhabi, UAE. Association for
+  Computational Linguistics.
+
+\bibitem[{Cabrio and Villata(2018)}]{5YearsCabrioVillata18}
+Elena Cabrio and Serena Villata. 2018.
+\newblock Five years of argument mining: A data-driven analysis.
+\newblock In \emph{Proceedings of {IJCAI} 2018}, IJCAI'18, pages 5427--5433.
+  AAAI Press.
+
+\bibitem[{Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
+  Zettlemoyer}]{DettmersEtAl23}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer. 2023.
+\newblock \href
+  {http://papers.nips.cc/paper\_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html}
+  {Qlora: Efficient finetuning of quantized llms}.
+\newblock In \emph{Advances in Neural Information Processing Systems 36: Annual
+  Conference on Neural Information Processing Systems 2023, NeurIPS 2023, New
+  Orleans, LA, USA, December 10 - 16, 2023}.
+
+\bibitem[{Devlin et~al.(2019)Devlin, Chang, Lee, and Toutanova}]{BERTDevlin19}
+Jacob Devlin, Ming{-}Wei Chang, Kenton Lee, and Kristina Toutanova. 2019.
+\newblock \href {https://doi.org/10.18653/V1/N19-1423} {{BERT:} pre-training of
+  deep bidirectional transformers for language understanding}.
+\newblock In \emph{Proceedings of {NAACL-HLT} 2019}, pages 4171--4186. {ACL}.
+
+\bibitem[{Gemechu et~al.(2024)Gemechu, Ruiz-Dolz, and
+  Reed}]{gemechu-etal-2024-aries}
+Debela Gemechu, Ramon Ruiz-Dolz, and Chris Reed. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.argmining-1.1} {{ARIES}: A
+  general benchmark for argument relation identification}.
+\newblock In \emph{Proceedings of the 11th Workshop on Argument Mining
+  (ArgMining 2024)}, pages 1--14, Bangkok, Thailand. Association for
+  Computational Linguistics.
+
+\bibitem[{Ko et~al.(2024)Ko, Park, Park, and Seo}]{ko-etal-2024-hierarchical}
+Miyoung Ko, Sue~Hyun Park, Joonsuk Park, and Minjoon Seo. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.emnlp-main.288} {Hierarchical
+  deconstruction of {LLM} reasoning: A graph-based framework for analyzing
+  knowledge utilization}.
+\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
+  Natural Language Processing}, pages 4995--5027, Miami, Florida, USA.
+  Association for Computational Linguistics.
+
+\bibitem[{Lewis et~al.(2020)Lewis, Liu, Goyal, Ghazvininejad, Mohamed, Levy,
+  Stoyanov, and Zettlemoyer}]{lewis-etal-2020-bart}
+Mike Lewis, Yinhan Liu, Naman Goyal, Marjan Ghazvininejad, Abdelrahman Mohamed,
+  Omer Levy, Veselin Stoyanov, and Luke Zettlemoyer. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.acl-main.703} {{BART}:
+  Denoising sequence-to-sequence pre-training for natural language generation,
+  translation, and comprehension}.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the Association
+  for Computational Linguistics}, pages 7871--7880, Online. Association for
+  Computational Linguistics.
+
+\bibitem[{Liu et~al.(2023)Liu, Schlegel, Batista{-}Navarro, and
+  Ananiadou}]{lui2023mrc}
+Boyang Liu, Viktor Schlegel, Riza Batista{-}Navarro, and Sophia Ananiadou.
+  2023.
+\newblock \href {https://doi.org/10.18653/V1/2023.FINDINGS-EMNLP.724} {Argument
+  mining as a multi-hop generative machine reading comprehension task}.
+\newblock In \emph{Findings of the {ACL}: {EMNLP} 2023, Singapore, December
+  6-10, 2023}, pages 10846--10858. {ACL}.
+
+\bibitem[{Mayer(2020)}]{Mayer20}
+Tobias Mayer. 2020.
+\newblock \href {https://tel.archives-ouvertes.fr/tel-03209489} {\emph{Argument
+  Mining on Clinical Trials. (Fouille d'arguments {\`{a}} partir des essais
+  cliniques)}}.
+\newblock Ph.D. thesis, Universit{\'{e}} C{\^{o}}te d'Azur, France.
+
+\bibitem[{Minaee et~al.(2025)Minaee, Mikolov, Nikzad, Chenaghlu, Socher,
+  Amatriain, and Gao}]{minaee2025largelanguagemodelssurvey}
+Shervin Minaee, Tomas Mikolov, Narjes Nikzad, Meysam Chenaghlu, Richard Socher,
+  Xavier Amatriain, and Jianfeng Gao. 2025.
+\newblock \href {https://arxiv.org/abs/2402.06196} {Large language models: A
+  survey}.
+\newblock \emph{Preprint}, arXiv:2402.06196.
+
+\bibitem[{Palau and Moens(2009)}]{AMPalauMoens09}
+Raquel~Mochales Palau and Marie-Francine Moens. 2009.
+\newblock \href {https://doi.org/10.1145/1568234.1568246} {Argumentation
+  mining: The detection, classification and structure of arguments in text}.
+\newblock In \emph{Proceedings of {ICAIL} 2019}, ICAIL '09, pages 98--107, New
+  York, NY, USA. {ACM}.
+
+\bibitem[{Park and Cardie(2018)}]{ParkEtAl18}
+Joonsuk Park and Claire Cardie. 2018.
+\newblock \href
+  {http://www.lrec-conf.org/proceedings/lrec2018/summaries/679.html} {A corpus
+  of erulemaking user comments for measuring evaluability of arguments}.
+\newblock In \emph{Proceedings of the Eleventh International Conference on
+  Language Resources and Evaluation, {LREC} 2018, Miyazaki, Japan, May 7-12,
+  2018}. European Language Resources Association {(ELRA)}.
+
+\bibitem[{Pojoni et~al.(2023)Pojoni, Dumani, and
+  Schenkel}]{AMPodcastsPojoniEtAl23}
+Mircea{-}Luchian Pojoni, Lorik Dumani, and Ralf Schenkel. 2023.
+\newblock \href {https://ceur-ws.org/Vol-3438/paper\_10.pdf} {Argument-mining
+  from podcasts using chatgpt}.
+\newblock In \emph{Proceedings of {ICCBR-WS} 2023}, volume 3438 of \emph{{CEUR}
+  Workshop Proceedings}, pages 129--144. CEUR-WS.org.
+
+\bibitem[{Radford and Narasimhan(2018)}]{GPTRadfordEtAl18}
+Alec Radford and Karthik Narasimhan. 2018.
+\newblock \href {https://api.semanticscholar.org/CorpusID:49313245} {Improving
+  language understanding by generative pre-training}.
+
+\bibitem[{Si et~al.(2023)Si, Sun, Zhou, Ren, and Li}]{siseqmt2023}
+Jiasheng Si, Liu Sun, Deyu Zhou, Jie Ren, and Lin Li. 2023.
+\newblock \href {https://doi.org/10.1109/TCBB.2022.3173447} {Biomedical
+  argument mining based on sequential multi-task learning}.
+\newblock \emph{IEEE/ACM Transactions on Computational Biology and
+  Bioinformatics}, 20(2):864--874.
+
+\bibitem[{Stab and Gurevych(2017)}]{ParsingStabGurevych17}
+Christian Stab and Iryna Gurevych. 2017.
+\newblock \href {https://doi.org/10.1162/COLI_a_00295} {Parsing argumentation
+  structures in persuasive essays}.
+\newblock \emph{Computational Linguistics}, 43(3):619--659.
+
+\bibitem[{Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones,
+  Gomez, Kaiser, and Polosukhin}]{AttentionVaswani23}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, Lukasz Kaiser, and Illia Polosukhin. 2017.
+\newblock \href
+  {https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html}
+  {Attention is all you need}.
+\newblock In \emph{Proceedings of {NeurIPS} 2017}, pages 5998--6008.
+
+\bibitem[{Wei et~al.(2022)Wei, Tay, Bommasani, Raffel, Zoph, Borgeaud,
+  Yogatama, Bosma, Zhou, Metzler, Chi, Hashimoto, Vinyals, Liang, Dean, and
+  Fedus}]{wei2022emergent}
+Jason Wei, Yi~Tay, Rishi Bommasani, Colin Raffel, Barret Zoph, Sebastian
+  Borgeaud, Dani Yogatama, Maarten Bosma, Denny Zhou, Donald Metzler, Ed~H.
+  Chi, Tatsunori Hashimoto, Oriol Vinyals, Percy Liang, Jeff Dean, and William
+  Fedus. 2022.
+\newblock \href {https://openreview.net/forum?id=yzkSU5zdwD} {Emergent
+  abilities of large language models}.
+\newblock \emph{Transactions on Machine Learning Research}.
+
+\bibitem[{Yuan et~al.(2022)Yuan, Yuan, Gan, Zhang, Xie, and
+  Yu}]{yuan-etal-2022-biobart}
+Hongyi Yuan, Zheng Yuan, Ruyi Gan, Jiaxing Zhang, Yutao Xie, and Sheng Yu.
+  2022.
+\newblock \href {https://doi.org/10.18653/v1/2022.bionlp-1.9} {{B}io{BART}:
+  Pretraining and evaluation of a biomedical generative language model}.
+\newblock In \emph{Proceedings of the 21st Workshop on Biomedical Language
+  Processing}, pages 97--109, Dublin, Ireland. Association for Computational
+  Linguistics.
+
+\bibitem[{Zhang et~al.(2020)Zhang, Sun, Galley, Chen, Brockett, Gao, Gao, Liu,
+  and Dolan}]{zhang2020dialogptlargescalegenerativepretraining}
+Yizhe Zhang, Siqi Sun, Michel Galley, Yen-Chun Chen, Chris Brockett, Xiang Gao,
+  Jianfeng Gao, Jingjing Liu, and Bill Dolan. 2020.
+\newblock \href {https://arxiv.org/abs/1911.00536} {Dialogpt: Large-scale
+  generative pre-training for conversational response generation}.
+\newblock \emph{Preprint}, arXiv:1911.00536.
+
+\bibitem[{Zhao et~al.(2023)Zhao, Zhou, Li, Tang, Wang, Hou, Min, Zhang, Zhang,
+  Dong, Du, Yang, Chen, Chen, Jiang, Ren, Li, Tang, Liu, Liu, Nie, and
+  Wen}]{ZhaoEtAl23}
+Wayne~Xin Zhao, Kun Zhou, Junyi Li, Tianyi Tang, Xiaolei Wang, Yupeng Hou,
+  Yingqian Min, Beichen Zhang, Junjie Zhang, Zican Dong, Yifan Du, Chen Yang,
+  Yushuo Chen, Zhipeng Chen, Jinhao Jiang, Ruiyang Ren, Yifan Li, Xinyu Tang,
+  Zikang Liu, and 3 others. 2023.
+\newblock \href {https://doi.org/10.48550/ARXIV.2303.18223} {A survey of large
+  language models}.
+\newblock \emph{CoRR}, abs/2303.18223.
+
+\bibitem[{Zheng et~al.(2024)Zheng, Zhang, Zhang, Ye, Luo, and
+  Ma}]{zheng2024llamafactory}
+Yaowei Zheng, Richong Zhang, Junhao Zhang, Yanhan Ye, Zheyan Luo, and Yongqiang
+  Ma. 2024.
+\newblock \href {http://arxiv.org/abs/2403.13372} {Llamafactory: Unified
+  efficient fine-tuning of 100+ language models}.
+\newblock \emph{arXiv preprint arXiv:2403.13372}.
+
+\end{thebibliography}

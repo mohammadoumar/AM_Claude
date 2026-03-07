@@ -1,0 +1,1234 @@
+% This must be in the first 5 lines to tell arXiv to use pdfLaTeX, which is strongly recommended.
+\pdfoutput=1
+% In particular, the hyperref package requires pdfLaTeX in order to break URLs across lines.
+
+\documentclass[11pt]{article}
+
+% Change "review" to "final" to generate the final (sometimes called camera-ready) version.
+% Change to "preprint" to generate a non-anonymous version with page numbers.
+
+\usepackage[review]{acl}
+
+
+% Standard package includes
+\usepackage{times}
+\usepackage{latexsym}
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
+\usepackage[T1]{fontenc}
+% For Vietnamese characters
+% \usepackage[T5]{fontenc}
+% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
+
+% This assumes your files are encoded as UTF8
+\usepackage[utf8]{inputenc}
+
+% This is not strictly necessary, and may be commented out,
+% but it will improve the layout of the manuscript,
+% and will typically save some space.
+\usepackage{microtype}
+
+% This is also not strictly necessary, and may be commented out.
+% However, it will improve the aesthetics of text in
+% the typewriter font.
+\usepackage{inconsolata}
+
+%Including images in your LaTeX document requires adding
+%additional package(s)
+\usepackage{graphicx}
+
+% If the title and author information does not fit in the area allocated, uncomment the following
+%
+%\setlength\titlebox{<dim>}
+%
+% and set <dim> to something 5cm or larger.
+
+% === OUR PACKAGES ==== %
+\usepackage{amsmath, amssymb, amsfonts, amsthm}
+
+\usepackage{hyperref}
+\usepackage{changepage} % for adjustwidth
+\usepackage{enumitem}   % For cleaner lists
+\usepackage{etoolbox}   % For patching fonts in theorems
+\usepackage{setspace}   % Optional for line spacing
+\usepackage{ragged2e}
+\usepackage{pbox}
+\usepackage{booktabs}
+\usepackage[labelfont=bf,size=footnotesize]{caption}
+\usepackage{textcomp}  % for \textquotesingle macro
+
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  breakindent=0pt,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+% Smaller version for the appendix
+\newtheoremstyle{promptstyle}% name
+  {3pt}      % Space above
+  {3pt}      % Space below
+  {\normalfont\small} % Smaller font, non-italic
+  {}          % Indent
+  {\bfseries\small} % Smaller heading font
+  {.}          % Punctuation after theorem head
+  {0.5em}     % Smaller space after theorem head
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}} % Theorem head spec
+
+\theoremstyle{promptstyle}
+\newtheorem{prompt}{Prompt}
+% ===================== %
+
+
+
+\title{Unified Argument Mining Pipeline as Text Generation with LLMs}
+
+% Author information can be set in various styles:
+% For several authors from the same institution:
+% \author{Author 1 \and ... \and Author n \\
+%         Address line \\ ... \\ Address line}
+% if the names do not fit well on one line use
+%         Author 1 \\ {\bf Author 2} \\ ... \\ {\bf Author n} \\
+% For authors from different institutions:
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \And  ... \And
+%         Author n \\ Address line \\ ... \\ Address line}
+% To start a separate ``row'' of authors use \AND, as in
+% \author{Author 1 \\ Address line \\  ... \\ Address line
+%         \AND
+%         Author 2 \\ Address line \\ ... \\ Address line \And
+%         Author 3 \\ Address line \\ ... \\ Address line}
+
+\author{Anonymous Authors}
+
+%\author{
+%  \textbf{First Author\textsuperscript{1}},
+%  \textbf{Second Author\textsuperscript{1,2}},
+%  \textbf{Third T. Author\textsuperscript{1}},
+%  \textbf{Fourth Author\textsuperscript{1}},
+%\\
+%  \textbf{Fifth Author\textsuperscript{1,2}},
+%  \textbf{Sixth Author\textsuperscript{1}},
+%  \textbf{Seventh Author\textsuperscript{1}},
+%  \textbf{Eighth Author \textsuperscript{1,2,3,4}},
+%\\
+%  \textbf{Ninth Author\textsuperscript{1}},
+%  \textbf{Tenth Author\textsuperscript{1}},
+%  \textbf{Eleventh E. Author\textsuperscript{1,2,3,4,5}},
+%  \textbf{Twelfth Author\textsuperscript{1}},
+%\\
+%  \textbf{Thirteenth Author\textsuperscript{3}},
+%  \textbf{Fourteenth F. Author\textsuperscript{2,4}},
+%  \textbf{Fifteenth Author\textsuperscript{1}},
+%  \textbf{Sixteenth Author\textsuperscript{1}},
+%\\
+%  \textbf{Seventeenth S. Author\textsuperscript{4,5}},
+%  \textbf{Eighteenth Author\textsuperscript{3,4}},
+%  \textbf{Nineteenth N. Author\textsuperscript{2,5}},
+%  \textbf{Twentieth Author\textsuperscript{1}}
+%\\
+%\\
+%  \textsuperscript{1}Affiliation 1,
+%  \textsuperscript{2}Affiliation 2,
+%  \textsuperscript{3}Affiliation 3,
+%  \textsuperscript{4}Affiliation 4,
+%  \textsuperscript{5}Affiliation 5
+%\\
+%  \small{
+%    \textbf{Correspondence:} \href{mailto:email@domain}{email@domain}
+%  }
+%}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+% This document is a supplement to the general instructions for *ACL authors. It contains instructions for using the \LaTeX{} style files for ACL conferences.
+% The document itself conforms to its own specifications, and is therefore an example of what your manuscript should look like.
+% These instructions should be used both for papers submitted for review and for final versions of accepted papers.
+% This document is a supplement to the general instructions for *ACL authors. It contains instructions for using the \LaTeX{} style files for ACL conferences.
+% The document itself conforms to its own specifications, and is therefore an example of what your manuscript should look like.
+% These instructions should be used both for papers submitted for review and for final versions of accepted papers.
+% This document is a supplement to the general instructions for *ACL authors. It contains instructions for using the \LaTeX{} style files for ACL conferences.
+% The document itself conforms to its own specifications, and is therefore an example of what your manuscript should look like.
+% These instructions should be used both for papers submitted for review and for final versions of accepted papers. These instructions should be used for ACL conferences.
+% old abstract: ---------------------------------
+%Argument Mining (AM) is an essential task in Natural Language Processing and Understanding. AM involves parsing the argumentative and discursive structure of a text. An AM pipeline takes a text as input and outputs its argumentative structure by successively classifying the arguments in the text, identifying argumentative relations between the arguments and then classifying the identified relations. LLMs have increasingly become prevalent for most NLP tasks. For AM, this involves reformulating text classification AM sub-tasks as text generation tasks using prompt engineering. So far, LLMs have been used to either model AM sub-tasks separately or two `naturally' related sub-tasks have been combined into one. We present a first-of-kind prompt engineering technique and a compact but expressive structure representation which solves the AM pipeline in one go. Given a text and identified arguments, we fine-tune popular open-source and open-weight LLMs, such as LLaMA, Qwen and Mistral, to generate the argument types, relations and relation types, all-in-one. For rigorous and comprehensive evaluation of our methodology, we experiment with three benchmark AM datasets from diverse domains: AAEC, AbstRCT and CDCP. For AAEC dataset, we design two prompts to model the AM pipeline both at the essay and paragraph contextual scales. Our work seeks to establish `complete pipeline as text generation' as the dominant AM technique and build strong baseline results to facilitate further research in this direction. -------------
+
+% *** Umer's last version *** %
+% Argument Mining (AM) is an essential task in Natural Language Processing and Understanding. AM involves parsing the argumentative and discursive structure of a text. An AM pipeline takes a text as input and outputs its argumentative structure by successively classifying the arguments in the text, identifying argumentative relations between the arguments and then classifying the identified relations. LLMs are the dominant paradigm for modern NLP. For AM, this means reframing its sub-tasks from text classification to text generation using innovative prompting techniques. So far, LLMs have been used to either model AM sub-tasks separately or two `naturally' related sub-tasks have been combined into one. We present a first-of-kind prompt engineering technique and a compact, expressive argument structure representation that solves the AM pipeline in one go. Given a text and the identified arguments, we fine-tune popular open-source and open-weight LLMs, such as LLaMA, Qwen and Mistral, to generate the argument types, argument relations and relation types in one inference pass. For rigorous and comprehensive evaluation of our methodology, we experiment with three benchmark AM datasets from diverse domains: AAEC, AbstRCT and CDCP. For AAEC dataset, we design two prompts to model the AM pipeline at both essay and paragraph contextual scales. Our work seeks to establish `AM pipeline as text generation' as the dominant AM technique and build strong baseline results for further research, specially in the LLM reasoning explainability direction.
+% *** Umer's last version *** %
+
+% AM
+%In Natural Language Processing (NLP), Argument Mining (AM) focuses on identifying and extracting the underlying argumentative structure of a text. 
+%An Argument Mining (AM) pipeline takes a text as input and outputs its argumentative structure by successively (i) classifying the arguments within the text (ACC task), (ii) identifying the argumentative relations between the arguments (ARI task), and (iii) classifying these identified relations (ARC task). Modern LLM-based approaches to AM reformulate the pipeline sub-tasks individually, by converting them from text classification to text generation tasks through innovative prompting techniques. In this work, we propose a novel LLM-based approach that addresses the successive sub-tasks of the AM pipeline as a unified text generation task, instead of treating them independently. We introduce an efficient 2-step prompting strategy that instructs the LLM to solve the ACC task and the joint ARI+ARC task in a single inference pass. Our unified AM pipeline approach achieves competitive or state-of-the-art performance on AAEC, AbsRCT, and CDCP benchmark datasets, outperforming or matching the best existing methods in which LLMs are fine-tuned separately for each sub-task while disregarding error propagation effects. Overall, our work establishes `AM pipeline as text generation' as a rigorous and efficient AM paradigm and builds strong baseline results for future research.
+
+
+An Argument Mining (AM) pipeline takes a text as input and outputs its argumentative structure by successively (i) classifying arguments within the text (ACC task), (ii) identifying argumentative relations between arguments (ARI task), and (iii) classifying these relations (ARC task). Modern LLM-based approaches reformulate each sub-task individually, converting them from text classification to text generation tasks using prompting techniques. In this work, we propose a novel decoder-only LLM approach that addresses the AM pipeline as a unified text generation task, rather than handling the sub-tasks independently. Our unified pipeline approach obviates the need of separate task modeling, mitigates error propagation inherent in successive task modeling, and enhances usability and deployment efficiency. We demonstrate the scalability and robustness of our approach across eight state-of-the-art LLMs and three benchmark datasets (AAEC, AbsRCT, CDCP), respectively. The pipeline achieves competitive or state-of-the-art performance compared to the best separate-task methods in which LLMs are fine-tuned independently on each sub-tasks and error propagation is not taken into account. Overall, our work establishes `AM pipeline as text generation' as a rigorous, efficient, and scalable paradigm, providing strong baselines for future research.
+
+% AM with LLMs
+% Our apporach
+% Results
+\end{abstract}
+
+% For AM, this involves reformulating text classification AM sub-tasks as text generation tasks using prompt engineering.
+% For AM, this involves reformulating AM sub-tasks from text classification to text generation tasks using innovate prompting techniques.
+% For AM, this means reframing its sub-tasks from text classification to text generation using innovative prompting techniques.
+
+
+\section{Introduction}
+
+% intro para, AM para, LLMs para, pipeline as text generation, our contributions.
+% perhaps talk a bit more about fine-tuning.
+
+% This is somehow repeated later
+%Text generation with large language models (LLMs) has become the dominant paradigm in Natural Language Processing (NLP), achieving state-of-the-art performance on a wide range of complex and layered NLP tasks. Fundamentally, LLMs are text processing devices that learn language patterns via extensive training on text corpora in the training phase and output text based on probability modeling in the inference phase. 
+In Natural Language Processing (NLP), Argument Mining (AM) focuses on extracting the underlying argumentative structure of a text, enabling downstream reasoning systems, such as legal decision support tools or policy analysis engines, to interpret and act on the extracted arguments. AM has found widespread applications in diverse fields such as legal reasoning, social media discourse and scientific reasoning~\cite{AMPalauMoens09,5YearsCabrioVillata18}.
+
+The core elements of a discursive text are argument components and the relations between them. Argument components are self-contained assertions that an author makes to substantiate his/her opinion on a contentious topic. Argument relations link pairs of argument components within a text, forming discursive connections that express either support or opposition. A complete argument mining pipeline consists of four inter-connected sub-tasks: identifying argument components in the text (ACI) followed by classification of identified argument components according to their argumentative role (ACC). The third task involves classifying all possible pairs of argument components in text as either related or unrelated (ARI). Finally, each pair of related arguments is classified according to their discursive relation, support or attack (ARC)~\cite{ParsingStabGurevych17}. The AM pipeline outputs a fully parsed argumentative structure, capturing discursive intent and reasoning patterns to reveal how ideas are developed and justified in the text.
+
+LLMs have become ubiquitous in modern NLP, replacing traditional task-specific systems with general-purpose, pre-trained architectures that exhibit strong zero-shot, few-shot, and transfer learning capabilities~\citep{ZhaoEtAl23,wei2022emergent,minaee2025largelanguagemodelssurvey}.
+%LLMs have become the leading approach for solving NLP tasks~\cite{ZhaoEtAl23,wei2022emergent}. 
+Built on transformer-based architectures, LLMs are characterized by their deep and wide neural network structures, consisting of hundreds of layers and billions to trillions of parameters. The core innovation underlying LLMs is the self-attention mechanism, which enables the model to capture long-range dependencies in text by dynamically weighting the relevance of each token in a sequence with respect to all others~\cite{AttentionVaswani23}. LLMs are pre-trained on massive corpora of text data using unsupervised learning objectives that allow the models to acquire rich syntactic, semantic, and world knowledge representations~\cite{GPTRadfordEtAl18,BERTDevlin19}. The subsequent fine-tuning or adaptation phase allows these models to specialize in domain-specific downstream tasks, such as machine translation, summarization, question answering, and sentiment analysis. %LLMs have become ubiquitous in modern NLP, replacing traditional task-specific systems with general-purpose, pre-trained architectures that exhibit strong zero-shot, few-shot, and transfer learning capabilities~\cite{minaee2025largelanguagemodelssurvey}.
+%LLMs have become the foundational models for modern NLP systems, displacing traditional task-specific pipelines with general-purpose, pre-trained architectures that demonstrate strong zero-shot, few-shot, and transfer learning capabilities~\cite{minaee2025largelanguagemodelssurvey}.
+
+%In this paper, we address the AM pipeline as a simple, compact and `in-one-go' LLM text generation task, using novel prompt engineering techniques. In our methodology, the LLM generates the argument types, argument pair relations and relation stances all in one. Our main contributions are as follows:
+% NEW: In this paper, we leverage novel prompt engineering techniques to model the AM pipeline as a simple, compact, and unified LLM-based text generation task.
+% OLD: In this paper, we address the AM pipeline as a simple, compact, and unified LLM-based text generation task, leveraging novel prompt engineering techniques. 
+% *** OLD *** In this paper, we leverage novel prompt engineering techniques to model the AM pipeline as a simple, compact, and unified LLM-based text generation task. Our main contributions are as follows:
+In this paper, we formulate the Argument Mining (AM) pipeline as a simple, compact, and unified task using fine-tuned decoder-only LLMs (see Figure~\ref{AM_pipeline_fig}). Our main contributions are as follows:
+
+% 1. full pipeline
+% 2. unified LLM-based text generation task
+% 3. efficient 2-step prompting strategy 
+
+
+\begin{itemize}
+    \item We address the three core sub-tasks of the AM pipeline -- ACC, ARI, and ARC -- within a unified framework that models them as a single text generation task. Our framework employs fine-tuned decoder-only LLMs, rather than encoder–decoder architectures \cite{BaoEtAl22}.
+    \item Our unified formulation employs a single model for all AM sub-tasks and produces structured outputs. This eliminates separate task modeling stages, reduces error propagation across tasks, and enhances usability and deployment efficiency. 
+    %Our unified formulation produces structured outputs and reduces error propagation across successive tasks, compared to traditional pipeline-based approaches that handle each task independently. This unified structured representation enhances usability and seamless integration with real-world applications.
+    \item Rather than prompting each AM sub-task independently within a meta-prompt, we propose a novel 2-step prompting strategy that pairs an ACC prompt with a joint ARI–ARC (ARIC) prompt within a meta-prompt. This strategy yields more coherent results in a single inference pass.
+    \item To assess the robustness of our approach across diverse domains -- essays, biomedical abstracts, and policy documents -- we implement the AM pipeline on three widely used benchmark datasets: AAEC, AbsRCT, and CDCP. For the AAEC dataset, we evaluate our pipeline at both the paragraph and full-essay levels. 
+    \item To evaluate the scalability and generalizability of our approach, we conduct experiments with a range of state-of-the-art decoder-only LLMs, including \href{https://huggingface.co/meta-llama}{LLaMA} (3, 3.1, 3.2), \href{https://huggingface.co/Qwen}{Qwen} (2, 2.5), \href{https://huggingface.co/microsoft}{Phi}, \href{https://huggingface.co/tiiuae}{Falcon} and \href{https://huggingface.co/mistralai}{Mistral}.
+\end{itemize}
+
+% Overall, our unified AM pipeline achieves competitive or state-of-the-art performance on the AAEC, AbsRCT, and CDCP datasets, outperforming or matching the best existing methods that fine-tune LLMs separately for each AM sub-task while disregarding error propagation effects. To ensure reproducibility, our code, prompt templates and other material will be made available in the final version. 
+Overall, our unified AM pipeline achieves competitive or state-of-the-art performance on the AAEC, AbsRCT, and CDCP datasets, outperforming or matching the best existing methods that handle AM sub-task separately and disregard error propagation effects across tasks (cf.~Figure~\ref{AM_pipeline_fig}). To ensure reproducibility, our code, prompt templates and other material will be made available in the final version. 
+
+% talk about compute time + the average token length of the output sequence.
+
+
+\begin{figure}
+\centering
+\includegraphics[width=0.99\linewidth]{figures/pipeline.pdf}
+\caption{Sequential AM pipeline (top) vs unified AM pipeline (bottom).}
+\label{AM_pipeline_fig}
+\end{figure}
+
+
+\section{Related Works}
+
+The use of LLMs for modeling Argument Mining sub-tasks as text generation has garnered increasing attention in recent research \citep{AMPodcastsPojoniEtAl23,LegalAMLLMsZubaer23}. The common methodology involves reformulating individual AM sub-tasks from text classification tasks into text generation tasks through prompt engineering techniques. For example, in the ACC task, the LLM is provided with the identified argument components (ACs) as part of its prompt and is instructed to generate the corresponding type labels (e.g., `MajorClaim', `Claim', or `Premise').
+
+\citet{lui2023mrc} frame argument mining as a generative machine reading comprehension task. They experiment with the AAEC dataset, modeling each task separately, and with the AbstRCT dataset, where they merge the ARI and ARC tasks into a single relation identification and classification task (ARIC). Their prompt template consists of a context and an input query concatenated together.  The context element includes the complete text, with \texttt{`AC'} and \texttt{`non\_AC'} tags used to delineate argument components from non-argumentative text. The input query consists of a single argument for the ACC task and pairs of arguments for the ARIC task. The generated output sequence consists of a class label and a path representation. The authors use BART-Base \citep{lewis-etal-2020-bart} for the AAEC dataset and BioBART-Base \citep{yuan-etal-2022-biobart} for the AbstRCT dataset.
+
+\citet{BaoEtAl22} introduce a generative framework for end-to-end AM pipeline in the AAEC and CDCP datasets, reformulating its outputs as a target sequence. The authors use a pre-trained BART-based encoder-decoder architecture augmented with a constrained pointer mechanism. To mitigate order biases inherent to autoregressive generation, the authors further propose a reconstructed positional encoding method.
+
+Fine-tuning LLMs involves enhancing their pre-trained knowledge with domain-specific supervised learning. To that end, \citet{cabessa-etal-2025-argument} fine-tune popular LLMs for argument mining as a text generation task. In addition to the AAEC and AbstRCT datasets, they also experiment with the CDCP dataset. For the ACC task, their prompt template consists of the complete text with argument components delineated using \texttt{<AC>} and \texttt{</AC>} tags, and the generated output is a list of predicted component types. For the ARI task, they generate a list of related argument pairs using the same prompt template. For the ARC task, given a list of related argument pairs, the LLM generates a list of predicted relation types. For the joint ARIC task, given the text with delineated argument components, the LLM is prompted to generate a list of triplets, where each triplet consists of a predicted related argument pair and its predicted relation type. 
+For the AAEC dataset, the authors model the AM sub-tasks at both the essay and paragraph levels. 
+% *** ADD COMMENT HERE *** In the latter setup, paragraph texts are preceded by paragraph type tags (\texttt{<para\_intro>}, \texttt{<para\_body>}, etc.), enabling the LLM to relate the paragraph structure of the text to its overall argumentative flow.
+
+\citet{gemechu-etal-2024-aries} undertake an extensive study of the ARIC (ARI + ARC) task using three strategies: sequence classification, token classification and sequence alignment. Specifically, the authors use ROBERTA-large, DialogGPT \cite{zhang2020dialogptlargescalegenerativepretraining} and T5 models to address the joint ARIC task for a set of benchmark datasets. They experiment with three predominant model architectures: encoder-only, decoder-only and encoder-decoder. For rigorous evaluation, they undertake both in-dataset and cross-dataset task evaluation. Their results represent state-of-the-art for the ARIC joint task.
+
+%We situate ourselves in the AM as text generation paradigm. We improve on existing works to model the complete AM pipeline as a unified text generation task. Our modeling technique is more realistic because it aligns with how argumentative discourse naturally occurs in text—interconnected and context-dependent—rather than in isolated sub-tasks. Our unified generative formulation allows the model to jointly capture argumentative structure, content, and relations in a context-aware manner, enabling more consistent predicted outputs. This approach better reflects real-world applications, where end-to-end understanding and generation of arguments are required without intermediate supervision or explicit task segmentation.
+
+%We position our work within the AM-as-text-generation paradigm. We improve upon existing approaches by modeling the entire AM pipeline as a unified text generation task. Our approach is more realistic, as it mirrors the way argumentative discourse naturally unfolds in text -- interconnected and context-dependent -- rather than through isolated sub-tasks. This unified generative framework allows the model to simultaneously capture argumentative structure, content, and relationships in a context-aware manner, leading to more consistent and accurate outputs. Ultimately, our approach aligns more closely with real-world applications, where comprehensive understanding and generation of arguments are required, without the need for intermediate supervision or explicit task segmentation. (Jeremie's)
+
+We position our work within the AM-as-text-generation paradigm. We improve upon existing approaches by modeling the entire AM pipeline as a unified text generation task. Our approach is more realistic and aligns more closely with real-world applications, as it mirrors the way argumentative discourse naturally unfolds in text -- inter-connected and context-dependent -- rather than through isolated sub-tasks. This unified generative framework allows the model to simultaneously capture argumentative structure, content, and relationships in a context-aware manner.
+
+%Ultimately, our approach aligns more closely with real-world applications, where comprehensive understanding and generation of arguments are required, without the need for intermediate supervision or explicit task segmentation.
+
+
+
+% Multihop
+% Our previous paper
+% 
+
+
+%\clearpage
+\section{Materials and Methods}
+\label{Materials and Methods}
+
+
+\subsection{Datasets}
+\label{Datasets}
+
+We conduct our experiments on three benchmark datasets for Argument Mining (AM). The statistics of these datasets are provided in Appendix~\ref{DatasetsApp}.
+
+\textbf{(1)} The \textit{AAEC} dataset comprises 402 structured essays on a variety of topics \citep{ParsingStabGurevych17}. Argument components (ACs) in this dataset are annotated as one of three types: \texttt{`MajorClaim'}, \texttt{`Claim'}, or \texttt{`Premise'}. Argumentative relations (ARs) between these components are labeled as either \texttt{`Support'} or \texttt{`Attack'}. Notably, premises may only be related to claims or other premises within the same paragraph, whereas claims are related to major claims across different paragraphs.
+
+\textbf{(2)} The \textit{AbstRCT} dataset consists of 650 abstracts from randomized controlled trials (RCTs) selected from PubMed \citep{Mayer20}. ACs are annotated using the same three labels as in AAEC dataset: \texttt{`MajorClaim'}, \texttt{`Claim'} and \texttt{`Premise'}, although in practice, major claims and claims are generally grouped into a single class. The ARs are also annotated as either \texttt{`Support'} or \texttt{`Attack'}.
+
+\textbf{(3)} The \textit{CDCP} dataset consists of $730$ user comments on Consumer Debt Collection Practices (CDCP) rule by the Consumer Financial Protection Bureau (CFPB) \citep{ParkEtAl18}. Here, ACs are annotated as one of five types, \texttt{`Fact'}, \texttt{`Policy'}, \texttt{`Reference'}, \texttt{`Testimony'}, or \texttt{`Value'}. ARs between components are labeled as either \texttt{`Evidence'} or \texttt{`Reason'}.
+
+
+\subsection{AM Pipeline}
+\label{AM pipeline}
+
+The AM pipeline consists of three text classification tasks: Argument Component Classification (ACC), Argument Relation Identification (ARI), and Argument Relation Classification (ARC).
+
+\smallskip
+\noindent \textbf{ACC:} This task involves classifying each argument component (AC) in a text into one of several component types, such as \texttt{`MajorClaim'(M)}, \texttt{`Claim'(C)}, and \texttt{`Premise'(P)}.
+
+\smallskip
+\noindent \textbf{ARI:} This task involves identifying argument relations (ARs) between pairs of ACs in a text. Specifically, this entails classifying each distinct pair \texttt{(i,j)} of ACs as either \texttt{`Related'(R)} or \texttt{`Non-related'(NR)}.
+
+\smallskip
+\noindent \textbf{ARC:} This task involves classifying each related pair \texttt{(i,j)} of ACs into a specific relation type, such as \texttt{`Support'(S)} or \texttt{`Attack'(A)}.
+
+\smallskip
+\noindent \textbf{ARIC (ARI + ARC):} In literature, ARI and ARC tasks have also been addressed jointly. In this joint task setting, each pair \texttt{(i,j)} of distinct ACs is classified as either \texttt{`Non-related'(NR)}, \texttt{`Support'(S)} or \texttt{`Attack'(A)}.
+
+\smallskip
+We model the AM pipeline as a \textit{unified text generation task} using decoder-only LLMs (see Figure~\ref{AM_pipeline_fig}). Compared with traditional approaches that treat each sub-task independently \cite{cabessa-etal-2025-argument}, this unified formulation eliminates separate modeling stages and mitigates error propagation inherent in successive task modeling.%, and enhances deployment efficiency for real-world applications. 
+
+To implement the unified AM pipeline, the LLM is prompted to solve the ACC, ARI, and ARC sub-tasks within a single meta-prompt. A natural \textit{3-step prompting strategy} guides the model to (i) identify argument component types, (ii) determine pairs of related components, and (iii) classify the relation type for each related pair, combining these instructions into a single meta-prompt. Details of the methodology and experimental results are provided in Appendix~\ref{3-step prompting}.
+
+
+%To implement the AM pipeline as a \textit{unified text generation task}, the LLM is instructed to solve the ACC, ARI, and ARC sub-tasks within a single prompt. To that end, a natural \textit{3-step prompting strategy} guides the model to (i) identify the argument component types, (ii) determine the pairs of related components, and (iii) classify the relation type for each related pair. The methodology and results of this strategy are detailed in Appendix~\ref{3-step prompting}.
+
+Inspired by previous works where the ARI + ARC tasks are jointly addressed \cite{gemechu-etal-2024-aries}, we propose an alternative, more efficient \textit{2-step prompting strategy}, in which the LLM addresses the ACC and ARIC (ARI + ARC) sub-tasks within a single meta-prompt. For each input text, the LLM generates two structured JSON outputs: (i) a list of argument component (AC) types, and (ii) a list of AR triplets of the form \texttt{(i, j, `X')}, indicating that $AC_i$ and $AC_j$ are connected by the relation type \texttt{`X'} (e.g., support or attack). An illustrative example of the generated output for this unified AM pipeline is provided below. The classification metrics for ACC, ARI, ARC, and ARIC tasks are then computed as described in Section~\ref{Post-Processing}. 
+
+% *** OLD *** In this work, we model these three AM pipeline sub-tasks in a unified manner using LLMs. To that end, we reformulate the three tasks jointly as a \textit{single, unified text generation task}. Specifically, for each text sample given as input, we instruct the LLM to generate two JSON objects as output: (i) a list of AC types, and (ii) a list of AR triplets, where, for instance, a triplet of the form \texttt{(2,7,\textquotesingle{S}\textquotesingle)} means that `$AC_{2}$ supports $AC_{7}$'. An example of generated output for the unified AM pipeline task is as follows:
+
+%For the AAEC dataset, the model additionally outputs a list of stances indicating whether the identified successive claims support or attack the major claims in the text. The list of AR triplets will be updated to include inter-paragraph relations between claims and major claims. These outputs are formatted as follows:
+
+\begin{verbatim}
+{"argument_types": 
+['M', 'C', 'P', 'P', 'P', 'P', 'C']}
+
+{"argument_relations": 
+[(7,1,'S'), (2,7,'S'), (3,7,'S'), 
+ (5,7,'S'), (4,7,'S'), (6,1,'A')]}
+\end{verbatim}
+
+
+In the AAEC dataset, premises can only relate to claims or other premises within the same paragraph, while claims connect to the major claim(s) across paragraphs at the essay level. To account for this dynamic, we design an additional prompting strategy in which the LLM is instructed to produce paragraph-level lists of AR triplets, along with an ordered list of stances indicating whether the identified claims support or attack the identified major claims in the text. The output format of this strategy is described in Appendix \ref{AAEC_paragraph_level_prompting}. %For this prompting strategy, the output is of the following format:
+
+% \begin{verbatim}
+% {"argument_types": 
+% ['M', 'C', 'P', 'P', 'C', 'M']}
+
+% {"claim_stances": ['S', 'A']}
+
+% {"relation_types": 
+% {'Paragraph 1': [],
+%  'Paragraph 2': [(3,2,'S'), (4,2,'S'), 
+%                  (4,5,'A')], 
+%  'Paragraph 3': []}}
+% \end{verbatim}
+
+% \noindent Based on these generated lists, the set of AR triplets is computed as follows: 1) we take the predicted paragraph-level triplets, i.e., \texttt{(3,2,`S'), (4,2,`S'), (4,5,`A')} in this example; 2) we add the stance relations (\texttt{[`S',`A']}) between the claims (\texttt{2} and \texttt{5}) and all major claims (\texttt{1} and \texttt{6}), resulting in \texttt{(2,1,`S'), (2,6,`S'), (5,1,`A'), (5,6,`S')} in this example. The classification metrics for ACC, ARI, ARC, and ARIC tasks are then computed as described in Section~\ref{Post-Processing}. 
+
+% The AAEC dataset is said to be evaluated at the \textit{essay} or at the \textit{paragraph} level depending on whether the former or latter output structure is considered.
+
+
+\subsection{Model Fine-Tuning}
+\label{Fine-tuning strategy}
+
+To address the full AM pipeline on the AAEC, AbstRCT, and CDCP datasets, we fine-tune the following 4-bit quantized LLMs:
+%We fine-tune the following 4-bit quantized LLMs to solve the full AM pipeline for AAEC, AbstRCT, and CDCP datasets: 
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item \texttt{Meta-Llama-3-70B-Instruct} % (LLaMA-3-70B)
+\item \texttt{Meta-Llama-3-8B-Instruct} % (LLaMA-3-8B)
+\item \texttt{Meta-Llama-3.1-8B-Instruct} % (LLaMA-3.1-8B)
+\item \texttt{Qwen2.5-7B-Instruct} % (Qwen2.5-7B)
+\item \texttt{Qwen2.5-14B-Instruct} % (Qwen2.5-14B)
+\item \texttt{Mistral-Nemo-Instruct} % (Mistral-Nemo-2407)
+\item \texttt{Phi-4-mini-instruct} % (Phi-4)
+\item \texttt{Falcon3-10B-Instruct} % (Falcon3-10B)
+\end{itemize}
+%using various size and quantization configurations. 
+These models reflect a diversity of size and architectural families, allowing us to assess the robustness of our approach.
+
+Our prompt template is described in Appendix~\ref{PromptsApp}. The prompts are composed of three elements: an instruction, an input, and an output. The \textit{instruction} informs the model about the structure of its input text, defines the tasks to be performed (ACC and ARI + ARC), and specifies the expected format of the output in structured JSON. We also include a demonstration output as part of the instruction. The \textit{input} consists of the text along with its corresponding ordered list of ACs. Finally, the \textit{output} contains the output for the train sample, which consists of lists of AC types and AR triplets (see Section~\ref{AM pipeline}). During inference, the LLM is prompted to generate this output for a test sample based on the corresponding instruction and input elements. %The implementation details of the fine-tuning process are presented in Appendix~\ref{ImplementationDetailsApp}.
+
+
+
+
+\subsection{Post-Processing}
+\label{Post-Processing}
+
+
+For all datasets, the output lists generated by LLMs are post-processed to compute the classification scores for the ACC, ARI, ARC, and ARIC tasks. The post-processing primarily involves harmonizing the ground truths and predicted argument components (ACs) and relation types to ensure the accurate computation of classification metrics.
+
+\smallskip
+\noindent \textbf{ACC Metric:} For each test sample, the LLM generates a list of predicted argument types, denoted as \texttt{preds}, which is then compared to the list of ground argument types, denoted as \texttt{grounds}. If \texttt{preds} contains more elements than \texttt{grounds}, the extra elements in \texttt{preds} are removed. Conversely, if \texttt{preds} contains fewer elements than \texttt{grounds}, additional incorrect elements are added to match the length of \texttt{grounds}. Once the lengths of \texttt{preds} and \texttt{grounds} are aligned across all texts, the classification metric for ACC task is computed (F1 score for each class and overall macro-F1 score).
+
+\smallskip
+\noindent \textbf{ARI Metric:} For each test sample, the LLM generates a list of predicted triplets, where each triplet consists of a pair of related ACs along with its relation type. To compute the ARI metric, we first enumerate all possible pairs \texttt{(i,j)} of distinct ACs in the text. We then create two lists, \texttt{grounds} and \texttt{preds}, by labeling each pair of ACs as either related (\texttt{`R'}) or non-related (\texttt{`NR'}) based on ground truth annotations and LLM predictions, respectively. After aggregating over all texts, the classification metric over the \texttt{`R'} and \texttt{`NR'} classes can be computed.
+
+
+\smallskip
+\noindent \textbf{ARC Metric:} To compute ARC metric, we start with the list of ground triplets, \texttt{grounds}, and build the list of predicted triplets, \texttt{preds}, as follows: for each ground triplet \texttt{(i,j,`X')}, if a predicted triplet \texttt{(i,j,`Y')} (based on the same pair \texttt{(i,j)}) exists, it is appended to \texttt{preds}. Otherwise, a triplet with incorrect type, \texttt{(i,j,`not X')}, is appended to \texttt{preds}, where \texttt{`not X'} denotes the opposite class of \texttt{X} (i.e., \texttt{`not X'} = \texttt{`S'} iff \texttt{`X'} = \texttt{`A'}). Finally, the labels of \texttt{grounds} and \texttt{preds} are aligned, and the classification metric over \texttt{`S'} and \texttt{`A'} classes is computed.
+
+
+\smallskip
+\noindent \textbf{ARIC Metric:} The ARI and ARC tasks are performed jointly. To evaluate the metric for this joint task, we proceed as follows. First, we enumerate all possible pairs \texttt{(i,j)} of distinct ACs in the text. Then, we create two lists, \texttt{grounds} and \texttt{preds}, by labeling each pair of ACs as either non-related (\texttt{`NR'}), support (\texttt{`S'}), or attack (\texttt{`A'}) based on ground truth annotations and LLM predictions, respectively. Finally, we compute the classification metric for the \texttt{`NR'}, \texttt{`S'}, and \texttt{`A'} classes. 
+
+
+Note that our unified text generation framework increases the complexity of the ARC task. While the original formulation assumes related AC pairs are given as input and focuses solely on relation type prediction, our approach requires the model to simultaneously generate both the related pairs and their corresponding relation types. Hence, any related pair of ACs missed by the model results in an incorrect relation prediction, leading to reduction in ARC scores compared to those in the literature.
+
+
+
+% \begin{table}[h!]
+% \centering
+% {\small
+% \begin{tabular}{ll}
+% \toprule
+% \textbf{Checkpoint} & \textbf{Model} \\
+% \midrule
+% \hspace{-1.3em} llama-3-8b-Instruct-bnb-4bit & \hspace{-1em} LLaMA 3 8B (4bit) \\
+% \hspace{-1.3em} llama-3-8b-Instruct & \hspace{-1em} LLaMA 3 8B \\
+% \hspace{-1.3em} llama-3-70b-Instruct-bnb-4bit & \hspace{-1em} LLaMA 3 70B (4bit) \\
+% \hspace{-1.3em} Meta-Llama-3.1-8B-Instruct-bnb-4bit & \hspace{-1em} LLaMA 3.1 8B (4bit) \\
+% \hspace{-1.3em} gemma-2-9b-it-bnb-4bit & \hspace{-1em} Gemma 2.9 (4bit) \\
+% \hspace{-1.3em} mistral-7b-instruct-v0.3-bnb-4bit & \hspace{-1em} Mistral 7B (4bit) \\
+% \hspace{-1.3em} Phi-3-mini-4k-instruct-bnb-4bit & \hspace{-1em} Phi 3 mini (4bit) \\
+% \hspace{-1.3em} Qwen2-7B-Instruct-bnb-4bit & \hspace{-1em} Qwen 2 7B (4bit) \\
+% \bottomrule
+% \end{tabular}
+% }
+% \caption{Checkpoints and names of the LLMs.}
+% \label{models_table}
+% \end{table}
+
+
+% \begin{table}[h!]
+% \centering
+% {\small
+% \begin{tabular}{ll}
+% \toprule
+% {\bf Parameter} & {\bf Value} \\
+% \midrule
+% num\_train\_epochs & 5 \\
+% per\_device\_train\_batch\_size & 2 \\
+% gradient\_accumulation\_steps & 4 \\
+% learning\_rate & 5e-5 \\
+% lr\_scheduler\_type & "cosine" \\
+% warmup\_ratio & 0.1 \\
+% max\_grad\_norm & 1.0 \\
+% finetuning\_type & "lora" \\
+% lora\_target & "all" \\
+% quantization\_bit & 4 \\
+% loraplus\_lr\_ratio & 16.0 \\
+% fp16 & True \\
+% \bottomrule
+% \end{tabular}
+% }
+% \caption{Hyperparameters of the models (default from {LLaMA-Factory}).}
+% \label{parameters_table}
+% \end{table}
+
+
+
+\section{Results}
+\label{Results}
+
+We compare our unified AM pipeline approach to the strongest existing methods where each sub-task is addressed separately and error propagation is not taken into account. Implementation details are given in Appendix~\ref{ImplementationDetailsApp}.
+
+%We compared the results of the 2-step and 3-step strategies to evaluate their relative effectiveness and performance.
+
+\paragraph{2-step vs 3-step prompting strategy:} We compared the results of the 3-step and 2-step strategies to evaluate their relative effectiveness (Tables~\ref{table_pe_essay_3step} and \ref{table_pe_essay}). 
+%In Table~\ref{table_pe_essay_3step}, we omitted evaluation of the LLaMA-3-70B model, as performance trends were already consistent across smaller models. 
+The two strategies yield identical performance on the ACC task (91.2), indicating that the classification of argument components is robust to the prompting strategy. However, the 2-step strategy significantly outperforms the 3-step one on the ARI and ARIC tasks, achieving 85.7 and 72.6 respectively, compared to 79.4 and 67.8 for the 3-step variant. This demonstrates a clear advantage in relation prediction when ARI and ARC are jointly modeled. On ARC, the 3-step strategy outperforms the 2-step one (59.5 vs. 51.7), but these predictions are associated with incorrectly predicted pairs of related arguments, as confirmed by the lower ARI score. Overall, these results validate the effectiveness of the 2-step prompting strategy adopted in our approach.
+
+
+\renewcommand{\arraystretch}{0.87}
+\begin{table*}[h!]
+{\footnotesize
+\addtolength{\tabcolsep}{-1pt}
+\begin{tabular}{l | cccc | ccc | ccc | cccc}
+\toprule
+& 
+\multicolumn{4}{|c|}{\textbf{ACC}} & 
+\multicolumn{3}{|c|}{\textbf{ARI}} & 
+\multicolumn{3}{|c|}{\textbf{ARC}} & 
+\multicolumn{4}{|c}{\textbf{ARIC}} \\
+%\midrule
+\textbf{Model} & \textbf{C} & \textbf{M} & \textbf{P} & \textbf{F1} & \textbf{NR} & \textbf{R} & \textbf{F1} & \textbf{A} & \textbf{S} & \textbf{F1} & \textbf{NR} & \textbf{A} & \textbf{S} & \textbf{F1} \\
+\midrule
+LLaMA-3-8B & 80.1 & 95.4 & 93.4 & 89.6 & 98.2 & 56.7 & 77.5 & 20.6 & 94.4 & 57.5 & 98.2 & 29.7 & 55.9 & 61.3 \\
+LLaMA-3.1-8B & 81.6 & 95.5 & 93.9 & 90.3 & 98.2 & 56.6 & 77.4 & 24.3 & 94.6 & \textbf{59.5} & 98.2 & 34.6 & 55.2 & 62.7 \\
+LLaMA-3.2-3B & 75.7 & 92.8 & 92.1 & 86.8 & 97.9 & 48.4 & 73.1 & 14.1 & 94.4 & 54.3 & 97.9 & 23.5 & 47.3 & 56.2 \\
+Qwen2.5-7B & 75.7 & 92.2 & 92.6 & 86.8 & 98.0 & 51.4 & 74.7 & 17.6 & 94.5 & 56.1 & 98.0 & 18.9 & 50.5 & 55.8 \\
+Qwen2.5-14B & 81.8 & 95.0 & 94.0 & 90.3 & 98.3 & 59.7 & 79.0 & 22.4 & 95.0 & 58.7 & 98.3 & 31.7 & 59.6 & 63.2 \\
+Mistral-Nemo-2407 & 84.2 & 94.4 & 95.0 & \textbf{91.2} & 98.4 & 60.4 & \textbf{79.4} & 23.3 & 94.8 & 59.0 & 98.4 & 45.2 & 59.8 & \textbf{67.8} \\
+\bottomrule
+\end{tabular}
+\caption{Results of the AAEC dataset at essay level using the 3-step prompting strategy.}
+\label{table_pe_essay_3step}
+}
+\end{table*}
+
+
+\paragraph{AAEC dataset:} The results for AAEC dataset at the essay and paragraph levels are presented in Tables~\ref{table_pe_essay} and~\ref{table_pe_para}, respectively. As mentioned in Section~\ref{Post-Processing}, the poor performance on the ARC task are explained by the fact that, in our joint task framework, the LLM must simultaneously predict both the pairs of ACs that are related and their corresponding relation types. In contrast, the original ARC task formulation assumes the related AC pairs to be provided as input and requires the model to predict only the relation types.
+
+At the essay level, our unified pipeline achieves state-of-the-art (SOTA) performance on ACC and ARI tasks and competitive results on the ARIC task using the LLaMA-3-70B and LLaMA-3.1-8B models (see Table~\ref{table_pe_essay}). The LLaMA-3-70B model achieves strong SOTA performance and the LLaMA-8B models consistently outperform non-LLaMA models with similar size. These results show that, for the AAEC dataset, joint task learning outperforms separate task learning, suggesting that LLMs can leverage information from one task to enhance performance on another.
+
+At the paragraph level, the LLaMA models also achieve SOTA and competitive performance on the ACC, ARI and ARIC tasks, respectively, although the scores are lower than those at the essay level (see Table~\ref{table_pe_para}). In this case, the LLaMA-3-70B model does not achieve top performance across all tasks, and the dominance of the LLaMA models is less pronounced overall. These results are surprising, as the AC and AR types are strongly influenced by their relative positions within paragraphs \citep{ParsingStabGurevych17}. This suggests that providing hand-crafted, linguistically-informed regularities may not necessarily aid LLMs and could, in fact, impede their effectiveness.
+
+% The results for CDCP and AbstRCT datasets are presented in Tables \ref{table_cdcp} and \ref{table_abstrct}, respectively. We compare our results to current state-of-the-art methods from the literature, which model and evaluate sub-tasks of the AM pipeline separately -- except for the combined ARIC task -- in contrast to our unified end-to-end approach.
+
+% For AAEC dataset, we obtain state-of-the-art score on ACC task by achieving macro-F1 score of 91.8, easily outperforming the previous best score of 89.5 (see Table 2, LLaMA-3.1-8B). We also obtain state-of-the-art score on ARI task, achieving macro-F1 score of $85.7$ (see Table 2, LLaMA-3.1-8B). Looking at results for ACC across both essay and paragraph contextual scales, we see that we consistently obtain high scores across all models, $85.3-91.2$ and $86.5-91.8$, respectively. These results can be explained by the fact that, given the complete essay text and the list of argument components, the model is able to deduce the argumentative role of each component very effectively.
+% % ok
+
+% The ARI task is known to be particularly difficult task in the AM pipeline as it involves identifying related argument pairs among all possible intra-paragraph argument pairs in the essay. The overwhelming majority of argument pairs are unrelated: of a total of $22,172$ argument pairs in the dataset, only $3,832$ ($17.2\%$) are related. We achieve both the overall SOTA score for ARI ($85.7$), as well as the SOTA score for the crucial `Related' class (73.4 vs current best score of 70.9). Furthermore, we see that essay level generation performs better than paragraph level generation. This is due to the fact that our LLM output generation template is more compact at the essay level than at the paragraph level, thereby reducing generation error propagation.
+% % ok
+
+% ARI and ARC tasks are inherently inter-dependent, therefore we treat them jointly. This makes the task more difficult as not only must the model generate the correct argument pair indices ((i, j)), it must also generate the correct relation type (`Support' or `Attack'), all in one go. With this technique, we achieve the very respectable three class macro-F1 score of $72.6$ (see Table 2, LLaMA-3.1-8B). In addition to achieving SOTA scores on ACC and ARI tasks, our complete pipeline generation technique also achieves combined pipeline average F1-score of $82.2$.
+% % ok
+
+
+\begin{table*}[h!]
+{\footnotesize
+\addtolength{\tabcolsep}{-1pt}
+\begin{tabular}{l | cccc | ccc | ccc | cccc}
+\toprule
+& 
+\multicolumn{4}{|c|}{\textbf{ACC}} & 
+\multicolumn{3}{|c|}{\textbf{ARI}} & 
+\multicolumn{3}{|c|}{\textbf{ARC}} & 
+\multicolumn{4}{|c}{\textbf{ARIC}} \\
+%\midrule
+\textbf{Model} & \textbf{C} & \textbf{M} & \textbf{P} & \textbf{F1} & \textbf{NR} & \textbf{R} & \textbf{F1} & \textbf{A} & \textbf{S} & \textbf{F1} & \textbf{NR} & \textbf{A} & \textbf{S} & \textbf{F1} \\
+\midrule
+\citet{lui2023mrc} & - & - & - & 89.2 & - & - & 82.7 & - & - & \underline{81.0} & - & - & - & - \\
+\citet{bao2021transition} & - & - & - & 88.4 & - & - & 82.5 & - & - & \underline{81.0} & - & - & - & - \\
+\citet{cabessa-etal-2025-argument} & - & - & - & 89.5 & - & - & 83.5 & - & - & \textbf{95.9} & - & - & - & - \\
+\citet{gemechu-etal-2024-aries} & - & - & - & - & - & - & - & - & - & - & - & - & - & \textbf{78.0} \\
+\midrule 
+LLaMA-3-70B & 84.9 & 97.1 & 94.8 & \textbf{92.3} & 98.2 & 76.1 & \textbf{87.2} & 25.1 & 82.6 & 53.8 & 98.2 & 52.4 & 73.5 & \underline{74.7} \\
+LLaMA-3-8B & 82.1 & 96.4 & 93.8 & 90.7 & 97.9 & 72.0 & 84.9 & 21.0 & 79.7 & 50.3 & 97.9 & 49.8 & 69.3 & 72.3 \\
+LLaMA-3.1-8B & 82.4 & 97.0 & 94.0 & \underline{91.2} & 98.0 & 73.4 & \underline{85.7} & 23.0 & 80.4 & 51.7 & 98.0 & 48.9 & 70.8 & 72.6 \\
+Qwen2.5-7B & 73.6 & 90.8 & 91.5 & 85.3 & 97.5 & 65.5 & 81.5 & 14.8 & 73.6 & 44.2 & 97.5 & 37.8 & 62.2 & 65.8 \\
+Qwen2.5-14B & 80.5 & 97.1 & 93.2 & 90.2 & 97.8 & 71.0 & 84.4 & 18.0 & 79.1 & 48.5 & 97.8 & 42.3 & 68.6 & 69.6 \\
+Mistral-Nemo-2407 & 80.3 & 94.5 & 93.8 & 89.5 & 97.9 & 71.6 & 84.7 & 18.8 & 78.5 & 48.6 & 97.9 & 42.5 & 68.5 & 69.6 \\
+Falcon3-10B & 76.9 & 94.7 & 92.3 & 88.0 & 97.5 & 66.3 & 81.9 & 15.4 & 74.2 & 44.8 & 97.5 & 37.6 & 62.7 & 65.9 \\
+\bottomrule
+\end{tabular}
+\caption{Results for the AAEC dataset at the essay level. The first four rows show the current SOTA results, where sub-tasks are modeled separately (rows 1–3) and error propagation is not considered -- that is, the input to task $i+1$ is the ground truth rather than the output of task $i$. All models are 4-bit Instruct variants. F1 denotes the macro-averaged F1 score. Best results are boldfaced and second-best results are underlined.}
+\label{table_pe_essay}
+}
+\end{table*}
+
+
+\begin{table*}[h!]
+{\footnotesize
+\addtolength{\tabcolsep}{-1pt}
+\begin{tabular}{l | cccc | ccc | ccc | cccc}
+\toprule
+& 
+\multicolumn{4}{|c|}{\textbf{ACC}} & 
+\multicolumn{3}{|c|}{\textbf{ARI}} & 
+\multicolumn{3}{|c|}{\textbf{ARC}} & 
+\multicolumn{4}{|c}{\textbf{ARIC}} \\
+% \midrule
+\textbf{Model} & \textbf{C} & \textbf{M} & \textbf{P} & \textbf{F1} & \textbf{NR} & \textbf{R} & \textbf{F1} & \textbf{A} & \textbf{S} & \textbf{F1} & \textbf{NR} & \textbf{A} & \textbf{S} & \textbf{F1} \\
+\midrule
+\citet{lui2023mrc} & - & - & - & 89.2 & - & - & 82.7 & - & - & \underline{81.0} & - & - & - & - \\
+\citet{bao2021transition} & - & - & - & 88.4 & - & - & 82.5 & - & - & \underline{81.0} & - & - & - & - \\
+\citet{cabessa-etal-2025-argument} & - & - & - & 89.5 & - & - & 83.5 & - & - & \textbf{95.9} & - & - & - & - \\
+\citet{gemechu-etal-2024-aries} & - & - & - & - & - & - & - & - & - & - & - & - & - & \textbf{78.0} \\
+\midrule 
+LLaMA-3-70B & 84.5 & 94.9 & 95.1 & \underline{91.5} & 98.8 & 72.3 & \textbf{85.6} & 15.3 & 82.7 & 49.0 & 98.8 & 50.6 & 72.3 & \underline{73.9} \\
+LLaMA-3-8B & 82.4 & 93.8 & 94.4 & 90.2 & 98.6 & 66.8 & 82.7 & 12.1 & 78.8 & 45.5 & 98.6 & 47.5 & 66.8 & 71.0 \\
+LLaMA-3.1-8B & 83.7 & 97.4 & 94.2 & \textbf{91.8} & 98.7 & 69.5 & \underline{84.1} & 10.9 & 80.3 & 45.6 & 98.7 & 36.4 & 69.5 & 68.2 \\
+Qwen2.5-7B & 75.1 & 92.8 & 91.6 & 86.5 & 98.3 & 58.5 & 78.4 & - & - & - & - & - & - & - \\
+Qwen2.5-14B & 83.7 & 96.1 & 94.3 & 91.4 & 98.6 & 67.4 & 83.0 & 13.5 & 79.3 & 46.4 & 98.6 & 47.2 & 67.4 & 71.1 \\
+Mistral-Nemo-2407 & 80.3 & 96.4 & 93.3 & 90.0 & 98.6 & 66.1 & 82.3 & 13.0 & 78.2 & 45.6 & 98.6 & 47.7 & 65.8 & 70.7 \\
+Falcon3-10B & 76.0 & 93.5 & 92.0 & 87.2 & 98.4 & 60.9 & 79.6 & 9.0 & 74.5 & 41.8 & 98.4 & 39.0 & 61.0 & 66.1 \\
+Phi-4-mini & 76.0 & 93.5 & 91.9 & 87.1 & 98.2 & 57.0 & 77.6 & 7.1 & 72.6 & 39.9 & 98.3 & 31.0 & 58.8 & 62.7 \\
+\bottomrule
+\end{tabular}
+\caption{Results for the AAEC dataset at the paragraph level. The first four rows present the current SOTA results for comparison. All models are 4-bit Instruct variants. F1 denotes the macro-averaged F1 score.}
+\label{table_pe_para}
+}
+\end{table*}
+
+
+\paragraph{AbstRCT dataset:} The results for the three test sets (neo, gla, and mix) of the AbsRCT dataset are reported in Table~\ref{table_abstrct}. For this dataset, ARI and ARC are typically addressed jointly (ARIC task), which explains the absence of results for these tasks in the literature. Here again, the poor results on the ARC task are due to its formulation in our framework. In this case, the LLaMA-3-70B model does not consistently outperform others across all tasks. For the neo and mix test sets, our approach achieves the second-best and competitive results on the ACC and ARIC tasks, respectively, while for the gla test set, our approach underperforms relative to the last reported results. The Mistral-Nemo-2407 model performs relatively well across different test sets and tasks, suggesting that this model may be more appropriate for this dataset. %In summary, our unified pipeline approach demonstrates correct performance on the AbsRCT dataset.
+
+
+\paragraph{CDCP dataset:} The results for the CDCP dataset are presented in Table~\ref{table_cdcp}. As with the previous datasets, the results on the ARC task are limited due to the task formulation in our framework. On this dataset, we achieve the second-best almost-SOTA and SOTA results on the ACC and ARI tasks, respectively. On the whole, the unified pipeline approach achieves strong results on this dataset as well.%, preserving the advantage of using a single model for all three AM sub-tasks.
+
+
+\begin{table*}[h!]
+{\footnotesize
+\addtolength{\tabcolsep}{-0pt}
+\begin{tabular}{l | ccc | ccc | ccc | cccc}
+% NEO
+\toprule
+& 
+\multicolumn{3}{|c|}{\textbf{ACC}} & 
+\multicolumn{3}{|c|}{\textbf{ARI}} & 
+\multicolumn{3}{|c|}{\textbf{ARC}} & 
+\multicolumn{4}{|c}{\textbf{ARIC}} \\
+\textbf{Model} & \textbf{C} & \textbf{P} & \textbf{F1} & \textbf{NR} & \textbf{R} & \textbf{F1} & \textbf{A} & \textbf{S} & \textbf{F1} & \textbf{NR} & \textbf{A} & \textbf{S} & \textbf{F1} \\
+\midrule
+\midrule
+\citet{lui2023mrc} & - & - & 92.8 & - & - & - & - & - & - & - & - & - & 75.0 \\
+\citet{siseqmt2023} & - & - & 91.9 & - & - & - & - & - & - & - & - & - & 71.2 \\
+\citet{cabessa-etal-2025-argument} & - & - & \textbf{94.2} & - & - & - & - & - & - & - & - & - & \underline{77.1} \\
+\citet{gemechu-etal-2024-aries} & - & - & - & - & - & - & - & - & - & - & - & - & \textbf{84.0} \\
+\midrule
+LLaMA-3-70B & 90.9 & 95.0 & 93.0 & 96.8 & 70.7 & \underline{83.8} & 36.3 & 79.8 & \textbf{58.0} & 96.8 & 63.8 & 68.4 & 76.3 \\
+LLaMA-3-8B & 91.2 & 95.3 & 93.3 & 96.6 & 69.7 & 83.1 & 34.3 & 80.0 & 57.2 & 96.6 & 59.1 & 67.6 & 74.4 \\
+LLaMA-3.1-8B & 91.2 & 95.1 & 93.2 & 96.7 & 70.0 & 83.4 & 33.5 & 79.1 & 56.3 & 96.7 & 61.3 & 68.4 & 75.5 \\
+Qwen2.5-7B & 89.8 & 94.5 & 92.1 & 95.6 & 61.8 & 78.7 & 25.5 & 76.4 & 50.9 & 95.6 & 45.6 & 61.6 & 67.6 \\
+Qwen2.5-14B & 91.2 & 95.1 & 93.2 & 96.8 & 71.0 & \textbf{83.9} & 32.8 & 81.5 & 57.1 & 96.8 & 53.1 & 71.3 & 73.7 \\
+Mistral-Nemo-2407 & 91.8 & 95.5 & \underline{93.6} & 96.8 & 71.0 & \textbf{83.9} & 35.4 & 80.3 & \underline{57.8} & 96.8 & 61.9 & 69.0 & 75.9 \\
+Falcon3-10B & 91.6 & 95.4 & 93.5 & 96.1 & 64.4 & 80.2 & 21.9 & 75.7 & 48.8 & 96.1 & 40.4 & 64.9 & 67.1 \\
+Phi-4-mini & 91.2 & 95.1 & 93.2 & 95.2 & 57.9 & 76.5 & 15.1 & 71.7 & 43.4 & 95.2 & 30.2 & 57.8 & 61.1 \\
+\midrule
+\midrule
+% GLA
+% Model & C & P & F1 & NR & R & F1 & A & S & F1 & NR & A & S & F1 \\
+% \midrule
+\citet{lui2023mrc} & - & - & \underline{92.6} & - & - & - & - & - & - & - & - & - & 74.3 \\
+\citet{siseqmt2023} & - & - & 92.4 & - & - & - & - & - & - & - & - & - & 73.3 \\
+\citet{cabessa-etal-2025-argument} & - & - & \textbf{93.7} & - & - & - & - & - & - & - & - & - & \underline{74.9} \\
+\midrule
+LLaMA-3-70B & 88.4 & 94.6 & 91.5 & 96.2 & 71.0 & \underline{83.6} & 22.0 & 83.7 & \textbf{52.9} & 96.2 & 49.1 & 71.7 & 72.3 \\
+LLaMA-3-8B & 88.9 & 94.8 & 91.9 & 96.0 & 69.4 & 82.7 & 19.7 & 82.4 & 51.0 & 96.0 & 46.4 & 69.8 & 70.7 \\
+LLaMA-3.1-8B & 89.7 & 95.2 & 92.4 & 95.9 & 68.5 & 82.2 & 15.4 & 81.8 & 48.6 & 95.9 & 35.1 & 70.1 & 67.0 \\
+Qwen2.5-7B & 87.5 & 94.4 & 90.9 & 95.3 & 64.6 & 80.0 & 15.8 & 80.3 & 48.1 & 95.3 & 40.7 & 65.3 & 67.1 \\
+Qwen2.5-14B & 88.5 & 94.7 & 91.6 & 95.8 & 67.8 & 81.8 & 16.5 & 81.5 & 49.0 & 95.8 & 42.3 & 68.8 & 69.0 \\
+Mistral-Nemo-2407 & 88.4 & 94.7 & 91.6 & 96.2 & 71.2 & \textbf{83.7} & 21.1 & 84.1 & \underline{52.6} & 96.2 & 49.1 & 71.4 & 72.2 \\
+Falcon3-10B & 87.7 & 94.5 & 91.1 & 95.3 & 64.0 & 79.6 & 8.8 & 79.3 & 44.0 & 95.3 & 24.5 & 65.8 & 61.9 \\
+Phi-4-mini & 83.6 & 92.9 & 88.2 & 94.0 & 55.3 & 74.7 & 4.9 & 72.6 & 38.8 & 94.0 & 13.6 & 56.8 & 54.8 \\
+\midrule
+\midrule
+% MIX
+% Model & C & P & F1 & NR & R & F1 & A & S & F1 & NR & A & S & F1 \\
+% \midrule
+\citet{lui2023mrc} & - & - & 94.0 & - & - & - & - & - & - & - & - & - & 73.9 \\
+\citet{siseqmt2023} & - & - & 92.2 & - & - & - & - & - & - & - & - & - & 72.7 \\
+\citet{cabessa-etal-2025-argument} & - & - & \textbf{95.9} & - & - & - & - & - & - & - & - & - & \underline{75.7} \\
+\midrule
+LLaMA-3-70B & 92.2 & 95.7 & 94.0 & 96.0 & 67.1 & \underline{81.6} & 25.0 & 83.3 & \textbf{54.1} & 96.0 & 52.6 & 67.2 & 71.9 \\
+LLaMA-3-8B & 93.1 & 96.3 & \underline{94.7} & 96.0 & 67.3 & \underline{81.6} & 22.8 & 83.8 & 53.3 & 96.0 & 45.6 & 68.0 & 69.9 \\
+LLaMA-3.1-8B & 93.0 & 96.1 & 94.5 & 95.9 & 66.5 & 81.2 & 25.4 & 82.3 & \underline{53.9} & 95.9 & 62.7 & 65.6 & 74.8 \\
+Qwen2.5-7B & 92.4 & 95.9 & 94.2 & 95.5 & 63.5 & 79.5 & 12.3 & 81.6 & 46.9 & 95.5 & 31.1 & 64.2 & 63.6 \\
+Qwen2.5-14B & 91.6 & 95.5 & 93.6 & 95.7 & 64.5 & 80.1 & 12.4 & 81.8 & 47.1 & 95.7 & 29.8 & 65.7 & 63.7 \\
+Mistral-Nemo-2407 & 93.0 & 96.1 & 94.6 & 96.5 & 70.5 & \textbf{83.5} & 22.2 & 84.7 & 53.5 & 96.5 & 51.1 & 70.9 & 72.8 \\
+Falcon3-10B & 91.2 & 95.3 & 93.2 & 95.8 & 64.9 & 80.3 & 12.0 & 81.0 & 46.5 & 95.8 & 30.4 & 65.8 & 64.0 \\
+Phi-4-mini & 90.3 & 94.9 & 92.6 & 94.5 & 56.1 & 75.3 & 11.2 & 75.3 & 43.3 & 94.5 & 31.4 & 56.2 & 60.7 \\
+\bottomrule
+\end{tabular}
+\caption{Results for AbsRCT dataset (neo, gla, and mix test sets). The first four rows present the current SOTA results. %All models are 4-bit Instruct variants. F1 denotes the macro-averaged F1 score.
+}
+\label{table_abstrct}
+}
+\end{table*}
+
+
+
+
+\begin{table*}[h!]
+{\footnotesize
+\addtolength{\tabcolsep}{-2pt}
+\begin{tabular}{l | cccccc | ccc | ccc | cccc}
+\toprule
+& 
+\multicolumn{6}{|c|}{\textbf{ACC}} & 
+\multicolumn{3}{|c|}{\textbf{ARI}} & 
+\multicolumn{3}{|c|}{\textbf{ARC}} & 
+\multicolumn{4}{|c}{\textbf{ARIC}} \\
+% \toprule
+\textbf{Model} & \textbf{F} & \textbf{P} & \textbf{R} & \textbf{T} & \textbf{V} & \textbf{F1} & \textbf{NR} & \textbf{R} & \textbf{F1} & \textbf{E} & \textbf{R} & \textbf{F1} & \textbf{NR} & \textbf{E} & \textbf{R} & \textbf{F1} \\
+\midrule
+\citet{bao2021transition} & - & - & - & - & - & 82.5 & - & - & 67.8 & - & - & - & - & - & - & - \\
+\citet{cabessa-etal-2025-argument} & - & - & - & - & - & \textbf{87.3} & - & - & \underline{72.3} & - & - & \textbf{80.4} & - & - & - & - \\
+\citet{gemechu-etal-2024-aries} & - & - & - & - & - & - & - & - & - & - & - & - & - & - & - & \textbf{72.0} \\
+\midrule
+LLaMA-3-70B & 68.5 & 89.5 & 100.0 & 91.3 & 86.6 & \underline{87.2} & 98.6 & 52.8 & \textbf{75.7} & 3.5 & 65.4 & \underline{34.5}& 98.6 & 20.7 & 53.3 & 57.5 \\
+LLaMA-3-8B & 61.9 & 91.9 & 66.7 & 88.1 & 85.9 & 78.9 & 98.1 & 45.3 & 71.7 & 0.0 & 62.4 & 31.2 & 98.1 & 0.0 & 45.4 & 47.8 \\
+LLaMA-3.1-8B & 63.2 & 92.6 & 100.0 & 86.0 & 85.1 & 85.4 & 98.2 & 43.6 & 70.9 & 3.1 & 58.3 & 30.7 & 98.2 & 20.0 & 44.4 & 54.2 \\
+Qwen2.5-7B & 58.2 & 83.7 & 66.7 & 86.1 & 83.3 & 75.6 & 98.0 & 41.3 & 69.7 & 1.0 & 57.4 & 29.2 & 98.0 & 6.7 & 40.8 & 48.5 \\
+Qwen2.5-14B & 62.3 & 91.6 & 100.0 & 89.4 & 85.4 & 85.7 & 98.2 & 44.7 & 71.4 & 7.0 & 58.5 & 32.7 & 98.2 & 36.8 & 43.8 & \underline{59.6} \\
+Mistral-Nemo-2407 & 67.6 & 92.1 & 66.7 & 88.0 & 87.4 & 80.4 & 98.3 & 45.6 & 71.9 & 0.0 & 60.3 & 30.2 & 98.3 & 0.0 & 45.7 & 48.0 \\
+Falcon3-10B & 60.9 & 87.7 & 100.0 & 88.3 & 84.0 & 84.2 & 98.0 & 39.0 & 68.5 & 0.0 & 54.7 & 27.4 & 98.0 & 0.0 & 38.9 & 45.6 \\
+Phi-4-mini & 60.9 & 85.1 & 100.0 & 84.8 & 82.3 & 82.6 & 97.3 & 25.9 & 61.6 & 0.0 & 42.7 & 21.4 & 97.3 & 0.0 & 25.5 & 41.0 \\
+\bottomrule
+\end{tabular}
+\caption{Results for CDCP dataset. %The first two rows present the current SOTA results for comparison. All models are 4-bit Instruct variants. F1 denotes the macro-averaged F1 score.
+}
+\label{table_cdcp}
+}
+\end{table*}
+
+
+
+
+\paragraph{Discussion:} Our LLM-based unified AM pipeline, formulated as a single text generation task, consistently delivers competitive or state-of-the-art performance across the core AM tasks (ACC, ARI and ARIC) and a variety of benchmark datasets representing diverse argumentative sources. For the AAEC dataset, our unified pipeline approach outperforms separate task fine-tuning methods. This improvement can be attributed to several factors. First, knowledge sharing across tasks plays a crucial role, as insights gained from one task provide valuable context that enhances performance on the others. Additionally, the interdependence of the ACC, ARI, and ARC tasks allows the model to leverage task-specific information and shared representations, enhancing overall performance. This joint setup also improves contextualization, enabling the model to better capture global argumentative structures.
+
+Certain models prove more effective than others depending on the dataset type. This performance variability is not always driven by model size; rather, it suggests that the knowledge acquired during pre-training may transfer to downstream tasks with varying efficiency, depending on dataset characteristics.
+
+Overall, the unified AM pipeline offers the practical advantage of relying on a single model and requiring only one inference pass to simultaneously perform all three AM sub-tasks. A structured graphical representation of the argumentative content can then be readily extracted from the LLM's output, as illustrated in Figure~\ref{fig_graph_structure}.
+
+
+
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=1.0\linewidth]{figures/arg_graph.pdf}
+\caption{An LLM output and the corresponding graphical representation of the argumentative structure.}
+\label{fig_graph_structure}
+\end{figure}
+
+
+
+
+%we specifically plan to investigate how LLMs hierarchically process the separate sub-tasks involved in the AM pipeline. 
+
+%We believe that their graph-based reasoning deconstruction suits the AM pipeline generation task very well. This will provide the AM community with very valuable insights into Argument Mining from a model explainability perspective. 
+
+
+
+\section{Conclusion}
+\label{Conclusion}
+
+% *** for conclusion *** %
+% We model the three sub-tasks of AM pipeline as a unified text generation task. ok
+% We think it is of particular interest to investigate how an LLM internally solves the unified task as the juxtaposition of three distinct but inter-related sub-tasks. \citet{ko-etal-2024-hierarchical} investigate how an LLM utilizes knowledge via a graph-based hierarchical deconstruction framework. From an LLM explainability perspective, we believe that their graph-based reasoning deconstruction suits the AM pipeline generation task very well. Moreover, advances in LLM reasoning such as DeepSeek and GPT reasoning models also dovetail naturally into this framework. We plan to investigate this interesting direction in a future work.
+% *** for conclusion *** %
+
+% In this work, we implement the argument mining pipeline as a unified text generation task using LLMs. By leveraging prompt engineering, we enable open-source and open-weight LLMs to jointly perform argument component classification, relation identification, and relation type classification in a single inference pass. Our approach eliminates the need for separate modeling of individual AM sub-tasks, mitigating the risk of error propagation and enabling more context-aware and coherent argument structure parsing. Through extensive experimentation on three benchmark datasets -- AAEC, AbstRCT, and CDCP -- and using popular LLMs such as LLaMA-3, LLaMA-3.1, Qwen-2.5, Mistral-Nemo, Phi-4 and Falcon3, we demonstrate the generalizability and effectiveness of our methodology across diverse domains and LLM families. %Additionally, our dual-scale prompting strategy on AAEC shows the importance of context granularity in modeling argumentative discourse. Our work lays the foundation for adopting unified, generative approaches to argument mining, offering a more compact and elegant alternative to traditional AM pipeline architectures. 
+
+In this work, we propose a novel approach that models the AM pipeline as a unified text generation task using decoder-only LLMs. Our 2-step prompting strategy enables open-source and open-weight LLMs to jointly perform argument component classification, relation identification, and relation type classification efficiently, within a single inference pass. Our approach employs a single model for all AM sub-tasks, thus eliminating separate task modeling stages, reducing error propagation across tasks, promoting more context-aware and coherent parsing of argumentative structures, and enhancing usability and deployment efficiency. 
+Through extensive experiments on three benchmark datasets -- AAEC, AbstRCT, and CDCP -- and with popular LLMs such as LLaMA-3, LLaMA-3.1, Qwen-2.5, Mistral-Nemo, Phi-4, and Falcon-3, % *** OLD *** we demonstrate the generalizability and effectiveness of our methodology across diverse domains and LLM families. 
+we achieve competitive or state-of-the-art performance compared to the best existing methods where each sub-task is handled separately and error propagation effects are disregarded. Since error propagation inherently degrades performance in sequential task modeling \cite{BaoEtAl22}, our unified formulation offers a streamlined and effective solution to mitigate its effects. Overall, our work lays the foundation for adopting unified, generative approaches to argument mining, offering a more compact, practical and realistic alternative to traditional AM pipeline architectures.
+
+% IMPORTANT: should we move this to conclusions? I think yes. ok
+% We model the three sub-tasks of AM pipeline as a unified text generation task. We think it is of particular interest to investigate how an LLM internally solves the unified task as the juxtaposition of three distinct but inter-related sub-tasks. \citet{ko-etal-2024-hierarchical} investigate how an LLM utilizes knowledge via a graph-based hierarchical deconstruction framework. From an LLM explainability perspective, we believe that their graph-based reasoning deconstruction suits the AM pipeline generation task very well. Moreover, advances in LLM reasoning such as DeepSeek and GPT reasoning models also dovetail naturally into this framework. We plan to investigate this interesting direction in a future work.
+
+For future work, we are particularly interested in understanding how an LLM internally handles the unified task of juxtaposing three distinct yet interrelated sub-tasks. \citet{ko-etal-2024-hierarchical} explore how LLMs leverage knowledge through a graph-based hierarchical deconstruction framework, which we believe is well-suited for the AM pipeline generation task. Additionally, advances in LLM reasoning, such as DeepSeek and GPT reasoning models, align naturally with this framework. We plan to explore this promising direction in future research.
+
+% In addition, we aim to address the argument component identification task -- the initial step in argument mining, which has largely been overlooked in recent AM literature that often assumes pre-annotated component boundaries. Leveraging generative large language models (LLMs) for this task presents a promising direction. 
+
+We also plan to evaluate the current fine-tuning methodology against zero-shot and few-shot settings, particularly focusing on in-context learning strategies, where LLMs are provided with fully solved AM pipeline examples as demonstrations.
+
+Finally, we envision the integration of chain-of-thought (CoT) reasoning mechanisms into end-to-end AM systems. By explicitly modeling intermediate reasoning steps, CoT methods can enhance interpretability and improve performance on complex argumentative structures. The incorporation of reasoning-optimized, state-of-the-art LLMs with CoT methods represents a natural evolution in AM pipeline design. These models, when guided by CoT prompts, may offer improved capability in tasks like component classification, relation prediction, and overall argument structure generation.
+
+\vfill
+
+%\vspace*{-3em}
+
+%Furthermore, we also plan to solve the argument component identification task, which is normally not included in the AM pipeline in more recent AM literature, using generative LLMs. Lastly, integrating chain-of-thought reasoning chains into AM pipeline systems with more modern DeepSeek and GPT reasoning models seems the natural next step.
+
+%Future work can explore scaling to larger models, incorporating unsupervised or semi-supervised pretraining objectives tailored for argumentative structures, and extending to multilingual or cross-domain settings.
+
+
+%\nocite{Ando2005,andrew2007scalable,rasooli-tetrault-2015}
+
+
+%\clearpage
+%\vfill
+\section*{Limitations}
+
+Our study has the following limitations, which should be taken into account when interpreting the results. %First, the reported results are based on single-run experiments and have not been averaged over multiple random seeds. While the observed trends are consistent and the performance differences between prompting strategies are substantial, future work should include multiple runs to account for variance and confirm the statistical robustness of the findings.
+% Secondly, we did not evaluate all models under both prompting strategies. In particular, LLaMA-3-70B was only tested in the 2-step setting. Although we expect trends to hold across model sizes, full comparison across models remains to be explored.
+First, while the AAEC, AbsRCT, and CDCP datasets are relatively old, they remain widely adopted benchmarks in the argument mining literature, providing a standard and transparent basis for evaluating and comparing different methods. % We frame our use of these datasets as a form of fair benchmarking, ensuring reproducibility and comparability with prior work. 
+% Evaluation of our approach on more recent datasets is left for future work. 
+Also, following \citet{gemechu-etal-2024-aries}, it would be valuable to evaluate the unified AM pipeline in both in-dataset and cross-dataset settings.
+
+We did not perform formal statistical significance tests to quantify the variability of our results. We nevertheless note that the trends observed across eight LLMs and three benchmark datasets are consistent and robust. %, and leave such analyses to future work. 
+
+Although we expect the comparative results between the 3-step and 2-step prompting strategies to generalize across datasets, a comprehensive empirical validation is still needed. Specifically, for the AAEC dataset, the LLaMA-3-70B model has not yet been evaluated under the 3-step strategy. 
+
+In addition, \citet{cabessa-et-al-24} establish that LLM fine-tuning approach outperforms the less resource-intensive zero-shot and in-context learning strategies for separate AM sub-tasks. We intuit that this performance delta will be lower in the unified AM pipeline setting on account of enhanced knowledge sharing and improved contextualization. This, however, remains to be empirically validated.
+
+In Tables \ref{table_pe_essay}--\ref{table_cdcp}, we compare our unified AM pipeline with the best separate-task modeling approaches reported in the literature, in which error propagation across tasks is \textit{not} considered. Formally, in these approaches, the ground truths rather than the outputs of task $i$ are given as inputs to task $i+1$. To fully assess the impact of error propagation, these approaches would need to be re-evaluated with the outputs of task $i$ fed as inputs to task $i+1$, and then compared with our unified pipeline results. Since error propagation inevitably degrades performance in sequential task modeling, we expect this effect to favor our unified approach.
+
+Finally, as our method relies on LLMs in a black-box setting, we have limited insight into the underlying reasoning process or failure cases of the models. Interpretability and explainability remains an open challenge in LLM-based argument mining.
+%\vfill
+
+
+% \section*{Acknowledgments}
+
+
+
+
+
+\clearpage
+% Bibliography entries for the entire Anthology, followed by custom entries
+%\bibliography{anthology,custom}
+% Custom bibliography entries only
+\bibliography{bibliography}
+%\vfill
+
+
+
+\clearpage
+\appendix
+
+
+\section{Datasets}
+\label{DatasetsApp}
+
+
+\begin{table}[h!]
+\centering
+{\footnotesize
+\begin{tabular}{*{4}{l}}
+\toprule
+\multicolumn{2}{c}{{\bf Corpus Statistics}} & \multicolumn{2}{c}{{\bf Component Statistics}} \\
+\midrule
+Tokens  & 147,271 &  major claims  & 751 \\
+Sentence & 7,116 & claims & 1,506 \\
+Paragraphs & 1,833 & premises & 3,832 \\
+Essays & 402 & Total & 6,089 \\    
+\bottomrule
+\end{tabular}
+\caption{Statistics for AAEC dataset (\href{https://tudatalib.ulb.tu-darmstadt.de/handle/tudatalib/2422}{available here}).}
+\label{AAEC_dataset}
+}
+\end{table}
+
+
+\begin{table}[h!]
+\centering
+{\footnotesize
+\begin{tabular}{*{3}{l}}
+\toprule
+\multicolumn{1}{c}{{\bf Split}} & \multicolumn{1}{c}{{\bf Abstracts}} & \multicolumn{1}{c}{{\bf Components}} \\
+\midrule
+Neo-train  & 350  & 2,291 \\
+Neo-test & 100 &  691 \\
+Gla-test & 100 & 615 \\
+Mix-test & 100 & 609 \\    
+\bottomrule
+\end{tabular}
+\caption{Statistics of AbstRCT dataset (\href{https://gitlab.com/tomaye/abstrct/-/tree/master?ref_type=heads}{available here}).}
+\label{AbstRCT_dataset}
+}
+\end{table}
+
+
+\begin{table}[h!]
+\centering
+{\footnotesize
+\begin{tabular}{ll ll}
+\toprule
+\multicolumn{2}{c}{\bf Components} & \multicolumn{2}{c}{\bf Relations} \\
+\midrule
+policy & 815 & reason & 1174 \\
+value & 2182 & evidence & 46 \\
+fact & 785  & &  \\
+testimony & 1117 & \\
+reference & 32 &  \\
+Total & 4931 && 1220  \\
+\bottomrule
+\end{tabular}
+\caption{Statistics for CDCP dataset (\href{https://huggingface.co/datasets/DFKI-SLT/cdcp}{available here}).}
+\label{CDCP_dataset}
+}
+\end{table}
+
+
+
+
+% \section{Hyperparameters}
+% \label{ImplementationDetailsApp}
+
+\section{Implementation Details}
+\label{ImplementationDetailsApp}
+
+%We experimented with the models reported in Table~\ref{models_table}. 
+All experiments were carried out using the \href{https://github.com/hiyouga/LLaMA-Factory}{LLaMA-Factory} Python library \cite{zheng2024llamafactory}, with the QLoRa fine-tuning approach \cite{DettmersEtAl23}. All models employed are $4$-bit quantized checkpoints freely available from \href{https://huggingface.co/unsloth}{Unsloth on Hugging Face}. Hyperparameter details are provided in Appendix~\ref{ImplementationDetailsApp}. % on a single NVIDIA RTX A$6000$ ($48$GB). %The average training and inference time of AAEC dataset at the paragraph and essay levels was approximately $40$ and $15$ minutes, respectively.
+% For each dataset and task, we performed $3$ fine-tuning experiments and report their average results.
+
+% Model fine-tuning and inference were conducted using the \href{https://github.com/hiyouga/LLaMA-Factory}{LLaMA-Factory} library \cite{zheng2024llamafactory}, adopting the QLoRA fine-tuning framework \cite{DettmersEtAl23}. All models were initialized from publicly available 4-bit quantized checkpoints hosted by \href{https://huggingface.co/unsloth}{Unsloth on Hugging Face}. We employed the default hyperparameter configuration provided by LLaMA-Factory. All experiments were run for five epochs on NVIDIA H100 GPU with 95GB of memory.
+
+In our experiments, we mainly used the default hyperparameter configuration of the LLaMA-Factory detailed in Table~\ref{parameters_table} below.
+
+\begin{table}[h!]
+\centering
+{\footnotesize
+\begin{tabular}{ll}
+\toprule
+{\bf Parameter} & {\bf Value} \\
+\midrule
+num\_train\_epochs & 5 / 10 / 15 \\
+per\_device\_train\_batch\_size & 2 / 4 \\
+gradient\_accumulation\_steps & 4 \\
+learning\_rate & 5e-5 \\
+lr\_scheduler\_type & `cosine' / `linear' \\
+warmup\_ratio & 0.1 \\
+max\_grad\_norm & 1.0 \\
+finetuning\_type & "lora" \\
+lora\_target & "all" \\
+quantization\_bit & 4 \\
+loraplus\_lr\_ratio & 16.0 / 32.0 \\
+fp16 & True \\
+\bottomrule
+\end{tabular}
+}
+\caption{Hyperparameters of the models.}
+\label{parameters_table}
+\end{table}
+
+
+
+\section{Prompts}
+\label{PromptsApp}
+
+
+The prompt template used in the 2-step strategy is illustrated in Figure~\ref{fig_prompt}.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=1.0\linewidth]{figures/fig.pdf}
+\caption{Prompt template. The instruction, input and output elements are represented in different colors.}
+\label{fig_prompt}
+\end{figure}
+
+
+\begin{prompt}
+Example of prompt for the AAEC dataset at the essay level.
+\justifying
+\begin{lstlisting}
+### You are an expert in Argument Mining tasked with analyzing argumentative structures in essays. 
+
+INPUT:
+You will receive:
+- An essay title.
+- The complete essay text.
+- An enumerated list of identified arguments extracted from the essay.
+
+TASK 1: Argument Classification
+- Classify each argument in the essay into one of the following categories: "MajorClaim"(M), "Claim"(C) or "Premise"(P).
+- MajorClaim (M): The main stance or position that the author wants to prove in the essay. Usually appears in the introduction and/or conclusion.
+- Claim (C): A statement that directly supports or attacks the major claim. Claims are controversial assertions that require further evidence.
+- Premise (P): A reason or evidence that directly supports or attacks a claim or another premise.
+- You must return a list of argument types in following JSON format: {"argument_types": [argument_types (str), argument_types (str), ..., argument_types (str)]}
+
+TASK 2: Argument Relations Identification and Classification
+- Identify relationships between arguments by determining which arguments support or attack other arguments.
+- For each related argument pair, classify the relationship as either: "Support"(S) or "Attack"(A).
+- IMPORTANT: Only arguments that appear in the same line in the essay can be related.
+- You must return a list of triplets in the following JSON format: {"argument_relations": [(target_index (int), source_index (int), relation_type (str)), (target_index (int), source_index (int), relation_type (str)), ...]}
+- Note: Indices are 1-based, referring to the position in the provided arguments list.
+
+Example:
+
+### Output:
+{"argument_types": ['M', 'M', 'C', 'P', 'P', 'P', 'C', 'P', 'P', 'P', 'C']}
+{"argument_relations": [(4, 3, 'S'), (5, 3, 'A'), (6, 3, 'S'), (10, 11, 'S'), (9, 11, 'A'), (8, 7, 'S')]}
+
+### Essay title: Should students be taught to compete or to cooperate?
+
+### Essay text:
+It is always said that competition can effectively promote the development of economy. In order to survive in the competition, companies continue to improve their products and service, and as a result, the whole society prospers. However, when we discuss the issue of competition or cooperation, what we are concerned about is not the whole society, but the development of an individual's whole life. From this point of view, I firmly believe that we should attach more importance to cooperation during primary education.
+First of all, through cooperation, children can learn about interpersonal skills which are significant in the future life of all students. What we acquired from team work is not only how to achieve the same goal with others but more importantly, how to get along with others. During the process of cooperation, children can learn about how to listen to opinions of others, how to communicate with others, how to think comprehensively, and even how to compromise with other team members when conflicts occurred. All of these skills help them to get on well with other people and will benefit them for the whole life.
+On the other hand, the significance of competition is that how to become more excellence to gain the victory. Hence it is always said that competition makes the society more effective. However, when we consider about the question that how to win the game, we always find that we need the cooperation. The greater our goal is, the more competition we need. Take Olympic games which is a form of competition for instance, it is hard to imagine how an athlete could win the game without the training of his or her coach, and the help of other professional staffs such as the people who take care of his diet, and those who are in charge of the medical care. The winner is the athlete but the success belongs to the whole team. Therefore without the cooperation, there would be no victory of competition.
+Consequently, no matter from the view of individual development or the relationship between competition and cooperation we can receive the same conclusion that a more cooperative attitudes towards life is more profitable in one's success.
+
+### List of arguments in the essay: 
+1. we should attach more importance to cooperation during primary education
+2. through cooperation, children can learn about interpersonal skills which are significant in the future life of all students
+3. What we acquired from team work is not only how to achieve the same goal with others but more importantly, how to get along with others
+4. During the process of cooperation, children can learn about how to listen to opinions of others, how to communicate with others, how to think comprehensively, and even how to compromise with other team members when conflicts occurred
+5. All of these skills help them to get on well with other people and will benefit them for the whole life
+6. the significance of competition is that how to become more excellence to gain the victory
+7. competition makes the society more effective
+8. when we consider about the question that how to win the game, we always find that we need the cooperation
+9. Take Olympic games which is a form of competition for instance, it is hard to imagine how an athlete could win the game without the training of his or her coach, and the help of other professional staffs such as the people who take care of his diet, and those who are in charge of the medical care
+10. without the cooperation, there would be no victory of competition
+11. a more cooperative attitudes towards life is more profitable in one's success
+
+
+### Output:
+{"argument_types": ['M', 'C', 'P', 'P', 'P', 'P', 'C', 'P', 'P', 'C', 'M']}
+{"relation_types": [(3, 2, 'S'), (4, 2, 'S'), (5, 2, 'S'), (6, 7, 'S'), (8, 10, 'S'), (9, 10, 'S'), (2, 1, 'S'), (2, 11, 'S'), (7, 1, 'A'), (7, 11, 'A'), (10, 1, 'S'), (10, 11, 'S')]}
+\end{lstlisting}
+\end{prompt}
+
+
+% \begin{prompt}
+% Example of prompt for the AAEC dataset at the paragraph level.
+% \justifying
+% \begin{lstlisting}
+% ### You are an expert in Argument Mining tasked with analyzing argumentative structures in essays. 
+
+% INPUT:
+% You will receive:
+% - An essay title.
+% - The complete essay text.
+% - An enumerated list of identified arguments extracted from the essay.
+
+% TASK 1: Argument Classification
+% - Classify each argument in the essay into one of the following categories: "MajorClaim"(M), "Claim"(C) or "Premise"(P).
+% - MajorClaim (M): The main stance or position that the author wants to prove in the essay. Usually appears in the introduction and/or conclusion.
+% - Claim (C): A statement that directly supports or attacks the major claim. Claims are controversial assertions that require further evidence.
+% - Premise (P): A reason or evidence that directly supports or attacks a claim or another premise.
+% - You must return a list of argument types in following JSON format: {"argument_types": [argument_types (str), argument_types (str), ..., argument_types (str)]}
+
+% TASK 2: Claim Stance Classification
+% - Classify each claim as either supporting (S) or attacking (A) the major claims.
+% - You must return a list of claim stances in following JSON format: {"claim_stances": [claim_stance (str), claim_stance (str), ..., claim_stance (str)]}
+% - IMPORTANT: The length of the list must be exactly equal to the number of claims.
+
+
+% TASK 3: Argument Relations Identification and Classification
+% - Identify relationships between arguments by determining which arguments support or attack other arguments.
+% - For each related argument pair, classify the relationship as either: "Support"(S) or "Attack"(A).
+% - IMPORTANT: Only arguments that appear in the same line in the essay can be related.
+% - You must return a JSON in the following format: {"relation_types": {'Paragraph 1': [(target_index (int), source_index (int), relation_type (str)), (target_index (int), source_index (int), relation_type (str)), ...], 'Paragraph 2': [(target_index (int), source_index (int), relation_type (str)), (target_index (int), source_index (int), relation_type (str)), ...], ...}}
+% - Note: Indices are 1-based, referring to the position in the provided arguments list.
+
+% Example:
+
+% ### Output:
+% {"argument_types": ['M', 'C', 'P', 'P', 'P', 'P', 'C', 'P', 'P', 'C', 'M']}
+% {"claim_stances": ['S', 'A', 'S']}
+% {"relation_types": {'Paragraph 1': [], 'Paragraph 2': [(3, 2, 'S'), (4, 2, 'S'), (5, 2, 'S')], 'Paragraph 3': [(6, 7, 'S'), (8, 10, 'S'), (9, 10, 'S')], 'Paragraph 4': []}}
+
+
+% ### Essay title: Should students be taught to compete or to cooperate?
+
+% ### Essay text:
+% It is always said that competition can effectively promote the development of economy. In order to survive in the competition, companies continue to improve their products and service, and as a result, the whole society prospers. However, when we discuss the issue of competition or cooperation, what we are concerned about is not the whole society, but the development of an individual's whole life. From this point of view, I firmly believe that we should attach more importance to cooperation during primary education.
+% First of all, through cooperation, children can learn about interpersonal skills which are significant in the future life of all students. What we acquired from team work is not only how to achieve the same goal with others but more importantly, how to get along with others. During the process of cooperation, children can learn about how to listen to opinions of others, how to communicate with others, how to think comprehensively, and even how to compromise with other team members when conflicts occurred. All of these skills help them to get on well with other people and will benefit them for the whole life.
+% On the other hand, the significance of competition is that how to become more excellence to gain the victory. Hence it is always said that competition makes the society more effective. However, when we consider about the question that how to win the game, we always find that we need the cooperation. The greater our goal is, the more competition we need. Take Olympic games which is a form of competition for instance, it is hard to imagine how an athlete could win the game without the training of his or her coach, and the help of other professional staffs such as the people who take care of his diet, and those who are in charge of the medical care. The winner is the athlete but the success belongs to the whole team. Therefore without the cooperation, there would be no victory of competition.
+% Consequently, no matter from the view of individual development or the relationship between competition and cooperation we can receive the same conclusion that a more cooperative attitudes towards life is more profitable in one's success.
+
+% ### List of arguments in the essay: 
+% 1. we should attach more importance to cooperation during primary education
+% 2. through cooperation, children can learn about interpersonal skills which are significant in the future life of all students
+% 3. What we acquired from team work is not only how to achieve the same goal with others but more importantly, how to get along with others
+% 4. During the process of cooperation, children can learn about how to listen to opinions of others, how to communicate with others, how to think comprehensively, and even how to compromise with other team members when conflicts occurred
+% 5. All of these skills help them to get on well with other people and will benefit them for the whole life
+% 6. the significance of competition is that how to become more excellence to gain the victory
+% 7. competition makes the society more effective
+% 8. when we consider about the question that how to win the game, we always find that we need the cooperation
+% 9. Take Olympic games which is a form of competition for instance, it is hard to imagine how an athlete could win the game without the training of his or her coach, and the help of other professional staffs such as the people who take care of his diet, and those who are in charge of the medical care
+% 10. without the cooperation, there would be no victory of competition
+% 11. a more cooperative attitudes towards life is more profitable in one's success
+
+% The distribution of arguments in paragraphs is as follows:
+% Paragraph 1: [1]
+% Paragraph 2: [2, 3, 4, 5]
+% Paragraph 3: [6, 7, 8, 9, 10]
+% Paragraph 4: [11]
+
+% ### Output:
+% {"argument_types": ['M', 'C', 'P', 'P', 'P', 'P', 'C', 'P', 'P', 'C', 'M']}
+% {"claim_stances": ['S', 'A', 'S']}
+% {"relation_types": {'Paragraph 1': [], 'Paragraph 2': [(3, 2, 'S'), (4, 2, 'S'), (5, 2, 'S')], 'Paragraph 3': [(6, 7, 'S'), (8, 10, 'S'), (9, 10, 'S')], 'Paragraph 4': []}}
+% \end{lstlisting}
+% \end{prompt}
+
+
+% \begin{prompt}
+% Example of prompt for the AbstRCT dataset.
+
+% \begin{lstlisting}
+% ### You are an expert in Argument Mining tasked with analyzing biomedical abstracts. 
+
+% INPUT:
+% You will receive:
+% - A biomedical abstract text.
+% - An enumerated list of identified arguments in the biomedical abstract.
+
+% TASK 1: Argument Classification
+% - Classify each argument in the biomedical abstract into one of the following categories: "MajorClaim"(M), "Claim"(C) or "Premise"(P).
+% - MajorClaim (M): Major claims are broad conclusions supported by specific claims or general statements about treatments or diseases.
+% - Claim (C): A claim is the author's concluding statement, summarizing how the new treatment compares to existing treatments based on the study's results.
+% - Premise (P): A premise is an observed or measured fact - such as side effects or outcomes - that supports or challenges a claim. 
+% - You must return a list of argument types in following JSON format: {"argument_types": [argument_types (str), argument_types (str), ..., argument_types (str)]}
+
+% TASK 2: Argument Relations Identification and Classification
+% - Identify relationships between arguments by determining which arguments support or attack other arguments.
+% - For each related argument pair, classify the relationship as either: "Support"(S) or "Attack"(A).
+% - You must return a list of triplets in the following JSON format: {"argument_relations": [(target_index (int), source_index (int), relation_type (str)), (target_index (int), source_index (int), relation_type (str)), ...]}
+% - Note: Indices are 1-based, referring to the position in the provided arguments list.
+
+% Example:
+
+% ### Output:
+% {"argument_types": ['M', 'P', 'P', 'P', 'P', 'P', 'C']}
+% {"argument_relations": [(7, 1, 'S'), (2, 7, 'S'), (3, 7, 'S'), (5, 7, 'S'), (4, 7, 'S'), (6, 1, 'S')]}
+
+% ### Abstract text:
+%  A combination of mitoxantrone plus prednisone is preferable to prednisone alone for reduction of pain in men with metastatic, hormone-resistant, prostate cancer. The purpose of this study was to assess the effects of these treatments on health-related quality of life (HQL). Men with metastatic prostate cancer (n = 161) were randomized to receive either daily prednisone alone or mitoxantrone (every 3 weeks) plus prednisone. Those who received prednisone alone could have mitoxantrone added after 6 weeks if there was no improvement in pain. HQL was assessed before treatment initiation and then every 3 weeks using the European Organization for Research and Treatment of Cancer Quality-of-Life Questionnaire C30 (EORTC QLQ-C30) and the Quality of Life Module-Prostate 14 (QOLM-P14), a trial-specific module developed for this study. An intent-to-treat analysis was used to determine the mean duration of HQL improvement and differences in improvement duration between groups of patients. At 6 weeks, both groups showed improvement in several HQL domains, and only physical functioning and pain were better in the mitoxantrone-plus-prednisone group than in the prednisone-alone group. After 6 weeks, patients taking prednisone showed no improvement in HQL scores, whereas those taking mitoxantrone plus prednisone showed significant improvements in global quality of life (P =.009), four functioning domains, and nine symptoms (.001 < P <. 01), and the improvement (> 10 units on a scale of 0 to100) lasted longer than in the prednisone-alone group (.004 < P <.05). The addition of mitoxantrone to prednisone after failure of prednisone alone was associated with improvements in pain, pain impact, pain relief, insomnia, and global quality of life (.001 < P <.003). Treatment with mitoxantrone plus prednisone was associated with greater and longer-lasting improvement in several HQL domains and symptoms than treatment with prednisone alone. 
+% ### List of arguments in the abstract:
+% 1. A combination of mitoxantrone plus prednisone is preferable to prednisone alone for reduction of pain in men with metastatic, hormone-resistant, prostate cancer.
+% 2. At 6 weeks, both groups showed improvement in several HQL domains,
+% 3. only physical functioning and pain were better in the mitoxantrone-plus-prednisone group than in the prednisone-alone group.
+% 4. After 6 weeks, patients taking prednisone showed no improvement in HQL scores, whereas those taking mitoxantrone plus prednisone showed significant improvements in global quality of life (P =.009), four functioning domains, and nine symptoms (.001 < P <. 01),
+% 5. the improvement (> 10 units on a scale of 0 to100) lasted longer than in the prednisone-alone group (.004 < P <.05).
+% 6. The addition of mitoxantrone to prednisone after failure of prednisone alone was associated with improvements in pain, pain impact, pain relief, insomnia, and global quality of life (.001 < P <.003).
+% 7. Treatment with mitoxantrone plus prednisone was associated with greater and longer-lasting improvement in several HQL domains and symptoms than treatment with prednisone alone.
+% ### Output:
+% {"argument_types": ['M', 'P', 'P', 'P', 'P', 'P', 'C']}
+% {"relation_types": [(7, 1, 'S'), (2, 7, 'S'), (3, 7, 'S'), (5, 7, 'S'), (4, 7, 'S'), (6, 1, 'S')]}
+% \end{lstlisting}
+% \end{prompt}
+
+
+% \begin{prompt}
+% Example of prompt for the CDCP dataset.
+
+% \begin{lstlisting}
+% ### You are an expert in Argument Mining tasked with analyzing user comments on Consumer Debt Collection Practices (CDCP) rule by the Consumer Financial Protection Bureau (CFPB). 
+
+% INPUT:
+% You will receive:
+% - The complete user comment.
+% - An enumerated list of identified arguments extracted from the user comment.
+
+% TASK 1: Argument Classification
+% - Classify each argument in the user comment into one of the following categories: "fact"(F), "policy"(P), "reference"(R), "testimony"(T) or "value"(V).
+% - "fact"(F): expressing or dealing with facts or conditions as perceived without distortion by personal feelings, prejudices, or interpretations
+% - "policy"(P): a specific course of action to be taken, typically contains modal verbs like "should" and "ought to"
+% - "reference"(R): a source of objective evidence
+% - "testimony"(T): an objective proposition about the author's personal state or experience
+% - "value"(V): judgments without making specific claims about what should be done
+% - You must return a list of argument types in following JSON format: {"argument_types": [argument_types (str), argument_types (str), ..., argument_types (str)]}
+
+% TASK 2: Argument Relations Identification and Classification
+% - Identify relationships between arguments by determining which arguments evidence or reason for other arguments.
+% - For each related argument pair, classify the relationship as either: "evidence"(E) or "reason"(R).
+% - "evidence"(E): X (testimony, fact, reference) is evidence for a proposition Y if X proves whether proposition Y is true or not
+% - "reason"(R): X (source) is reason for a proposition Y (target; policy, value, fact, testimony) if X provides rationale for Y
+% - You must return a list of triplets in the following JSON format: {"argument_relations": [(target_index (int), source_index (int), relation_type (str)), (target_index (int), source_index (int), relation_type (str)), ...]}
+% - Note: Indices are 1-based, referring to the position in the provided arguments list.
+
+% Example:
+
+% ### Output:
+% {"argument_types": ['F', 'T', 'T', 'V']}
+% {"argument_relations": [(1, 2, 'E'), (1, 3, 'E'), (4, 1, 'R')]}
+
+% ### User comment:
+% State and local court rules sometimes make default judgments much more likely. For example, when a person who allegedly owes a debt is told to come to court on a work day, they may be forced to choose between a default judgment and their job. I urge the CFPB to find practices that involve scheduling hearings at inconvenient times unfair, deceptive, and abusive, or inconsistent with 1692i.
+
+% ### List of arguments in the user comment: 
+% 1. State and local court rules sometimes make default judgments much more likely.
+% 2. For example, when a person who allegedly owes a debt is told to come to court on a work day, they may be forced to choose between a default judgment and their job.
+% 3. I urge the CFPB to find practices that involve scheduling hearings at inconvenient times unfair, deceptive, and abusive, or inconsistent with 1692i.
+
+% ### Output:
+% {"argument_types": ['V', 'V', 'P']}
+% {"relation_types": [(1, 2, 'R'), (3, 1, 'R')]}
+% \end{lstlisting}
+% \end{prompt}
+
+
+
+
+\section{3-Step Prompting}
+\label{3-step prompting}
+
+In the 3-step prompting strategy, the LLM is instructed to solve the successive ACC, ARI, and ARC tasks in a single prompt by generating three corresponding outputs: (i) a list of AC types, (ii) a list of pairs of related ACs, and (iii) a list of AR types. For this prompting strategy, the output is of the following format:
+
+\begin{verbatim}
+{"argument_types": ['M', 'M', 'C', 'P',
+'P', 'P', 'C', 'P', 'P', 'P', 'C']}
+
+{"related_arguments": [(4, 3), (5, 3), (6,
+3), (10, 11), (9, 11), (8, 7)]}
+
+{"relation_types": ['S', 'S', 'S', 'S',
+'S', 'A']}
+\end{verbatim}
+The prompt template used in this strategy is illustrated in Figure~\ref{fig_prompt_2}. The evaluation metrics for the ACC, ARI, ARC, and ARIC tasks are computed as follows.
+% *** NO *** As for the 2-step prompting strategy, the unified text generation framework of the 3-step prompting strategy also increases the complexity of the ARC task. Indeed, while the original formulation assumes related AC pairs are given as input and focuses solely on relation type prediction, this approach requires the model to generate both the related pairs and their corresponding relation types. Consequently, any related pair of ACs missed by the model results in an incorrect relation prediction, leading to a significant reduction in ARC scores compared to those in the literature. 
+
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=1.0\linewidth]{figures/fig2.pdf}
+\caption{Prompt template for the 3-step strategy. The instruction, input and output elements are represented in different colors.}
+\label{fig_prompt_2}
+\end{figure}
+
+
+% \begin{table*}[h!]
+% {\footnotesize
+% \addtolength{\tabcolsep}{-1pt}
+% \begin{tabular}{l | cccc | ccc | ccc | cccc}
+% \toprule
+% & 
+% \multicolumn{4}{|c|}{\textbf{ACC}} & 
+% \multicolumn{3}{|c|}{\textbf{ARI}} & 
+% \multicolumn{3}{|c|}{\textbf{ARC}} & 
+% \multicolumn{4}{|c}{\textbf{ARIC}} \\
+% %\midrule
+% \textbf{Model} & \textbf{C} & \textbf{M} & \textbf{P} & \textbf{F1} & \textbf{NR} & \textbf{R} & \textbf{F1} & \textbf{A} & \textbf{S} & \textbf{F1} & \textbf{NR} & \textbf{A} & \textbf{S} & \textbf{F1} \\
+% \midrule
+% LLaMA-3-8B & 80.1 & 95.4 & 93.4 & 89.6 & 98.2 & 56.7 & 77.5 & 20.6 & 94.4 & 57.5 & 98.2 & 29.7 & 55.9 & 61.3 \\
+% LLaMA-3.1-8B & 81.6 & 95.5 & 93.9 & 90.3 & 98.2 & 56.6 & 77.4 & 24.3 & 94.6 & \textbf{59.5} & 98.2 & 34.6 & 55.2 & 62.7 \\
+% LLaMA-3.2-3B & 75.7 & 92.8 & 92.1 & 86.8 & 97.9 & 48.4 & 73.1 & 14.1 & 94.4 & 54.3 & 97.9 & 23.5 & 47.3 & 56.2 \\
+% Qwen2.5-7B & 75.7 & 92.2 & 92.6 & 86.8 & 98.0 & 51.4 & 74.7 & 17.6 & 94.5 & 56.1 & 98.0 & 18.9 & 50.5 & 55.8 \\
+% Qwen2.5-14B & 81.8 & 95.0 & 94.0 & 90.3 & 98.3 & 59.7 & 79.0 & 22.4 & 95.0 & 58.7 & 98.3 & 31.7 & 59.6 & 63.2 \\
+% Mistral-Nemo-2407 & 84.2 & 94.4 & 95.0 & \textbf{91.2} & 98.4 & 60.4 & \textbf{79.4} & 23.3 & 94.8 & 59.0 & 98.4 & 45.2 & 59.8 & \textbf{67.8} \\
+% \bottomrule
+% \end{tabular}
+% \caption{Results of the AAEC dataset at essay level using the 3-step prompting strategy.}
+% \label{table_pe_essay_3step}
+% }
+% \end{table*}
+
+
+
+
+\smallskip
+\noindent \textbf{ACC / ARC Metric:} For each test sample, the LLM generates a list of predicted AC (resp.~AR) types denoted as \texttt{preds}, which is then compared to the list of ground AC (resp.~AR) types, denoted as \texttt{grounds}. If \texttt{preds} contains more elements than \texttt{grounds}, the extra elements in \texttt{preds} are removed. Conversely, if \texttt{preds} contains fewer elements than \texttt{grounds}, additional incorrect elements are added to match the length of \texttt{grounds}. Once the lengths of \texttt{preds} and \texttt{grounds} are aligned across all texts, the classification metric for ACC task is computed (F1 score for each class and overall macro-F1 score).
+
+\smallskip
+\noindent \textbf{ARI Metric:} For each test sample, the LLM generates a list of predicted pairs of related ACs. To compute the ARI metric, we first enumerate all possible pairs \texttt{(i,j)} of distinct ACs in the text. We then create two lists, \texttt{grounds} and \texttt{preds}, by labeling each pair of ACs as either related (\texttt{`R'}) or non-related (\texttt{`NR'}) based on ground truth annotations and LLM predictions, respectively. After aggregating over all texts, the classification metric over the \texttt{`R'} and \texttt{`NR'} classes can be computed.
+
+\smallskip
+\noindent \textbf{ARIC Metric:} To evaluate this joint task, we merge the list of AC pairs (from the ARI task) and the list of AR types (from the ARC task) into a list of triplets of the form \texttt{(i,j,`X')}, where \texttt{`X' = `S'} or \texttt{`X' = `A'}. The merging process is designed to be robust to cases where the lengths of the two lists do not match, by introducing wrong AR types when needed. Next, we enumerate all possible pairs \texttt{(i,j)} of distinct ACs in the text, and create two lists, \texttt{grounds} and \texttt{preds}, by labeling each pair of ACs as either non-related (\texttt{`NR'}), support (\texttt{`S'}), or attack (\texttt{`A'}) based on ground truth annotations and LLM predictions, respectively. Finally, we compute the classification metric for \texttt{`NR'}, \texttt{`S'}, and \texttt{`A'} classes.
+
+%         2-step prompting       vs  3-sstep prompting
+% ACC:    91.2 (LLaMA-3.1-8B )    vs  91.2 (Mistral-Nemo-2407)
+% ARI:    85.7 (LLaMA-3.1-8B )    vs  79.4 (Mistral-Nemo-2407)
+% ARC:    51.7 (LLaMA-3.1-8B)     vs  59.5 (LLaMA-3.1-8B )
+% ARIC:   72.6 (LLaMA-3.1-8B )    vs  67.8(Mistral-Nemo-2407)
+
+
+%\smallskip
+% The results of the 2-step and 3-step prompting strategies on the AAEC dataset are presented in Tables \ref{table_pe_essay} and~\ref{table_pe_essay_3step}, respectively. In Table~\ref{table_pe_essay_3step}, we omitted evaluation of the LLaMA-3-70B model, as performance trends were already consistent across smaller models. The 2-step and 3-step strategies yield identical performance on the ACC task (91.2), indicating that the classification of argument components is robust to the prompting strategy. However, the 2-step strategy significantly outperforms the 3-step one on the ARI and ARIC tasks, achieving 85.7 and 72.6 respectively, compared to 79.4 and 67.8 for the 3-step variant. This demonstrates a clear advantage in relation prediction when ARI and ARC are jointly modeled. On ARC, the 3-step strategy outperforms the 2-step one (59.5 vs. 51.7), but these predictions are associated with incorrectly predicted pairs of related arguments, as confirmed by the lower ARI score. Overall, these results validate the effectiveness of the 2-step prompting strategy adopted in our approach (see Section~\ref{AM pipeline}).
+
+
+
+
+\section{Paragraph-Level Prompting Strategy for AAEC Dataset}
+\label{AAEC_paragraph_level_prompting}
+
+
+For the AAEC dataset, the output format of the paragraph-level prompting strategy is as follows:
+
+\begin{verbatim}
+{"argument_types": 
+['M', 'C', 'P', 'P', 'C', 'M']}
+
+{"claim_stances": ['S', 'A']}
+
+{"relation_types": 
+{'Paragraph 1': [],
+ 'Paragraph 2': [(3,2,'S'), (4,2,'S'), 
+                 (4,5,'A')], 
+ 'Paragraph 3': []}}
+\end{verbatim}
+
+\noindent Based on these generated lists, the set of AR triplets is computed as follows: 1) we take the predicted paragraph-level triplets, i.e., \texttt{(3,2,`S'), (4,2,`S'), (4,5,`A')} in this example; 2) we add the stance relations (\texttt{[`S',`A']}) between the claims (\texttt{2} and \texttt{5}) and all major claims (\texttt{1} and \texttt{6}), resulting in \texttt{(2,1,`S'), (2,6,`S'), (5,1,`A'), (5,6,`S')} in this example. The classification metrics for ACC, ARI, ARC, and ARIC tasks are then computed as described in Section~\ref{Post-Processing}. 
+
+
+\end{document}
