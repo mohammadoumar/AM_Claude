@@ -84,7 +84,8 @@ def main():
     output_dir = Path(cfg["output_dir"])
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    data_dir = Path("data/processed/aaec")
+    _project_root = Path(__file__).parent.parent
+    data_dir = _project_root / "data" / "processed" / "aaec"
     essays_dir = data_dir / "essays"
     test_file = data_dir / "test.txt"
 

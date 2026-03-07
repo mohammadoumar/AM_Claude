@@ -10,8 +10,11 @@ from argmining.utils.config import load_config
 from argmining.utils.logging import get_logger
 from argmining.data.parse_aaec import load_split
 from argmining.data.dataset import build_hf_dataset
+from argmining.training.train import run_training
 
 logger = get_logger("train")
+
+_PROJECT_ROOT = Path(__file__).parent.parent
 
 
 def main():
@@ -22,16 +25,17 @@ def main():
     cfg = load_config(args.config)
     logger.info(f"Loaded config: {args.config}")
 
-    data_dir = Path("data/processed/aaec")
+    data_dir = _PROJECT_ROOT / "data" / "processed" / "aaec"
     essays_dir = data_dir / "essays"
     train_file = data_dir / "train.txt"
     test_file = data_dir / "test.txt"
 
-    if not train_file.exists():
-        raise FileNotFoundError(
-            f"Split file not found: {train_file}\n"
-            "Run: uv run python scripts/prepare_data.py"
-        )
+    for split_file in (train_file, test_file):
+        if not split_file.exists():
+            raise FileNotFoundError(
+                f"Split file not found: {split_file}\n"
+                "Run: uv run python scripts/prepare_data.py"
+            )
 
     debug = cfg.get("debug", False)
     debug_n = cfg.get("debug_n_samples", 10) if debug else 0
@@ -49,7 +53,6 @@ def main():
 
     logger.info(f"Train dataset size: {len(train_ds)}, Eval dataset size: {len(eval_ds)}")
 
-    from argmining.training.train import run_training
     run_training(cfg, train_ds, eval_ds)
 
 

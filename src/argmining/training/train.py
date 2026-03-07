@@ -70,7 +70,7 @@ def get_training_args(cfg: dict) -> SFTConfig:
         lr_scheduler_type=cfg.get("lr_scheduler_type", "cosine"),
         warmup_ratio=cfg.get("warmup_ratio", 0.1),
         max_grad_norm=cfg.get("max_grad_norm", 1.0),
-        fp16=cfg.get("fp16", False) and use_quantization(),
+        fp16=use_quantization(),
         logging_steps=10,
         save_strategy="epoch",
         report_to="none",
