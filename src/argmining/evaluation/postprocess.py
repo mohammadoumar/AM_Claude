@@ -41,6 +41,12 @@ def parse_model_output(
             types = obj["argument_types"]
         elif "argument_relations" in obj:
             relations = [tuple(r) for r in obj["argument_relations"]]
+        elif "relation_types" in obj:
+            # The paper's Appendix Prompt 1 uses "relation_types" as the output
+            # key in the full training example, despite the instruction specifying
+            # "argument_relations".  Accept both so that models fine-tuned with
+            # either convention are evaluated correctly.
+            relations = [tuple(r) for r in obj["relation_types"]]
 
     # Fallback: if types empty, fill with dummy wrong labels
     if not types:

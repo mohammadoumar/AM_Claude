@@ -10,7 +10,7 @@ from argmining.utils.config import load_config
 from argmining.utils.logging import get_logger
 from argmining.data.parse_aaec import load_split
 from argmining.data.dataset import build_hf_dataset
-from argmining.training.train import run_training
+from argmining.training.train import run_training, load_tokenizer
 
 logger = get_logger("train")
 
@@ -40,6 +40,11 @@ def main():
     debug = cfg.get("debug", False)
     debug_n = cfg.get("debug_n_samples", 10) if debug else 0
 
+    # Load the tokenizer before building datasets so the chat template is applied
+    # consistently to every example, matching the instruction-tuned model's format.
+    logger.info(f"Loading tokenizer for {cfg['model']}...")
+    tokenizer = load_tokenizer(cfg)
+
     logger.info("Loading train essays...")
     train_essays = load_split(essays_dir, train_file)
     logger.info(f"Loaded {len(train_essays)} train essays")
@@ -48,8 +53,8 @@ def main():
     test_essays = load_split(essays_dir, test_file)
     logger.info(f"Loaded {len(test_essays)} test essays")
 
-    train_ds = build_hf_dataset(train_essays, debug_n=debug_n)
-    eval_ds = build_hf_dataset(test_essays[:20])
+    train_ds = build_hf_dataset(train_essays, debug_n=debug_n, tokenizer=tokenizer)
+    eval_ds = build_hf_dataset(test_essays[:20], tokenizer=tokenizer)
 
     logger.info(f"Train dataset size: {len(train_ds)}, Eval dataset size: {len(eval_ds)}")
 

@@ -43,10 +43,26 @@ def load_model_for_inference(model_path: str):
 def generate_for_essay(
     model, tokenizer, essay: dict, device: str, max_new_tokens: int = 512
 ) -> str:
-    """Generate model output for a single essay."""
+    """Generate model output for a single essay.
+
+    Applies the model's chat template (user turn) so that instruction-tuned
+    models like LLaMA-3-Instruct receive input in the format they were trained
+    on.  Falls back to raw text when the tokenizer has no chat template.
+    """
     prompt = format_prompt(essay)
+
+    if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template is not None:
+        messages = [{"role": "user", "content": prompt}]
+        # add_generation_prompt=True appends the assistant header so the model
+        # knows to start generating its response immediately.
+        formatted = tokenizer.apply_chat_template(
+            messages, tokenize=False, add_generation_prompt=True
+        )
+    else:
+        formatted = prompt
+
     inputs = tokenizer(
-        prompt, return_tensors="pt", truncation=True, max_length=2048
+        formatted, return_tensors="pt", truncation=True, max_length=2048
     )
     if device == "cuda":
         inputs = {k: v.cuda() for k, v in inputs.items()}

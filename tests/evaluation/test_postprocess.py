@@ -26,6 +26,21 @@ def test_parse_output_handles_malformed_json():
     assert relations == []
 
 
+def test_parse_output_accepts_relation_types_key():
+    """Parser must accept 'relation_types' as a synonym for 'argument_relations'.
+
+    The paper's Appendix Prompt 1 uses 'relation_types' in the full training
+    example, so models may output either key.
+    """
+    output = (
+        '{"argument_types": ["M", "C", "P"]}\n'
+        '{"relation_types": [[1, 2, "S"], [3, 2, "S"]]}'
+    )
+    types, relations = parse_model_output(output, n_args=3)
+    assert types == ["M", "C", "P"]
+    assert relations == [(1, 2, "S"), (3, 2, "S")]
+
+
 # --- align_acc ---
 
 def test_align_acc_truncates_extra_preds():
