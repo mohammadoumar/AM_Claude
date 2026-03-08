@@ -1,4 +1,7 @@
-model: sshleifer/tiny-gpt2 # meta-llama/Meta-Llama-3-8B-Instruct
+# use model: sshleifer/tiny-gpt2 for quick training `train.py`
+# use model: HuggingFaceTB/SmolLM2-135M-Instruct for quick evaluation `evaluate.py`
+use_base_model_for_eval: false # true to use the same model for evaluation, false to use the best checkpoint from training
+model: HuggingFaceTB/SmolLM2-135M-Instruct # meta-llama/Meta-Llama-3-8B-Instruct
 dataset: aaec
 level: essay
 num_train_epochs: 1

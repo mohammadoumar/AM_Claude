@@ -80,7 +80,18 @@ def main():
     args = parser.parse_args()
 
     cfg = load_config(args.config)
-    model_path = args.model_path or cfg["output_dir"]
+    # model_path = args.model_path or cfg["output_dir"] # XXX
+    # Resolve which model to evaluate
+    if cfg.get("use_base_model_for_eval", True):
+        # Use base model defined in config
+        model_path = cfg["model"]
+        logger.info(f"Evaluating base model from config: {model_path}")
+
+    else:
+        # Default: fine-tuned model saved in output_dir
+        model_path = cfg["output_dir"]
+        logger.info(f"Evaluating fine-tuned model from output_dir: {model_path}")
+
     output_dir = Path(cfg["output_dir"])
     output_dir.mkdir(parents=True, exist_ok=True)
 

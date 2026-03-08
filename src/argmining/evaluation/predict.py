@@ -31,6 +31,11 @@ def load_model_for_inference(model_path: str):
         torch_dtype=torch.float16 if device == "cuda" else torch.float32,
         trust_remote_code=True,
     )
+
+    # Move model to correct device (needed for CPU/MPS)
+    if device != "cuda":
+        model.to(device)
+
     model.eval()
 
     tokenizer = AutoTokenizer.from_pretrained(model_path, trust_remote_code=True)
