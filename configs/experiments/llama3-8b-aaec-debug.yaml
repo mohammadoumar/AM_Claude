@@ -1,4 +1,4 @@
-model: meta-llama/Meta-Llama-3-8B-Instruct
+model: sshleifer/tiny-gpt2 # meta-llama/Meta-Llama-3-8B-Instruct
 dataset: aaec
 level: essay
 num_train_epochs: 1

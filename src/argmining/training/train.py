@@ -92,7 +92,7 @@ def get_training_args(cfg: dict) -> SFTConfig:
         logging_steps=10,
         save_strategy="epoch",
         report_to="none",
-        max_seq_length=2048,
+        # max_seq_length=2048, # XXX not supported by SFTConfig
         dataset_text_field="text",
     )
 
@@ -168,7 +168,8 @@ def run_training(cfg: dict, train_dataset, eval_dataset=None):
         train_dataset=train_dataset,
         eval_dataset=eval_dataset,
         peft_config=peft_config_for_trainer,
-        tokenizer=tokenizer,
+        # tokenizer=tokenizer, # XXX not supported by current SFTTrainer
+        processing_class=tokenizer, # XXX hack to pass tokenizer for data processing
         optimizers=optimizers,
     )
 
